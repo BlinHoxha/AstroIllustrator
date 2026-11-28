@@ -113,12 +113,14 @@ def draw_chart(geometry, science, request, palette):
         renderer = fig.canvas.get_renderer()
         # Scatter sizes are marker areas in points squared. Reserve every glyph's
         # display extent so a name cannot cover a different star (or its own glyph).
-        occupied = []
+        occupied = np.empty((len(values) + len(labelled), 4))
+        occupied_count = 0
         bright_stars = []
         for star in values:
             px, py = ax.transData.transform((star["x"], star["y"]))
             radius = math.sqrt(glyph_size(star["magnitude"])) * fig.dpi / 144 + 2
-            occupied.append(Bbox.from_bounds(px - radius, py - radius, 2 * radius, 2 * radius))
+            occupied[occupied_count] = Bbox.from_bounds(px - radius, py - radius, 2 * radius, 2 * radius).extents
+            occupied_count += 1
             if star["magnitude"] <= 4:
                 bright_stars.append((star["hip"], px, py))
         offsets = [(7, 7), (7, -13), (-7, 7), (-7, -13), (15, 0), (-15, 0), (0, 17), (0, -18)]
@@ -129,21 +131,29 @@ def draw_chart(geometry, science, request, palette):
             name = p["name"]  # The catalogue name is the canonical star label (A3).
             candidates = [belt_offsets[p["hip"]]] + offsets if p["hip"] in belt_offsets else offsets
             star_x, star_y = ax.transData.transform((p["x"], p["y"]))
+            base_boxes = {}
+            for ha, va in dict.fromkeys(("left" if dx >= 0 else "right", "bottom" if dy >= 0 else "top")
+                                       for dx, dy in candidates):
+                annotation = ax.annotate(name, (p["x"], p["y"]), xytext=(0, 0), textcoords="offset points",
+                                         ha=ha, va=va, color=palette["foreground"], fontsize=8, zorder=3)
+                base_boxes[ha, va] = annotation.get_window_extent(renderer)
+                annotation.remove()
+            other_x0, other_y0, other_x1, other_y1 = occupied[:occupied_count].T
+            pixels_per_point = fig.dpi / 72
             best = None
             for dx, dy in candidates:
-                annotation = ax.annotate(name, (p["x"], p["y"]), xytext=(dx, dy), textcoords="offset points",
-                                         ha="left" if dx >= 0 else "right", va="bottom" if dy >= 0 else "top",
-                                         color=palette["foreground"], fontsize=8, zorder=3)
-                box = annotation.get_window_extent(renderer)
+                ha, va = ("left" if dx >= 0 else "right"), ("bottom" if dy >= 0 else "top")
+                box = base_boxes[ha, va].translated(dx * pixels_per_point, dy * pixels_per_point)
                 if (box.x0 < ax.bbox.x0 or box.x1 > ax.bbox.x1 or
                         box.y0 < ax.bbox.y0 or box.y1 > ax.bbox.y1):
-                    annotation.remove()
                     continue
                 nearest_x = min(max(star_x, box.x0), box.x1)
                 nearest_y = min(max(star_y, box.y0), box.y1)
                 distance = math.hypot(star_x - nearest_x, star_y - nearest_y) * 72 / fig.dpi
-                overlap = sum(max(0, min(box.x1, other.x1) - max(box.x0, other.x0)) *
-                              max(0, min(box.y1, other.y1) - max(box.y0, other.y0)) for other in occupied)
+                areas = (np.maximum(0, np.minimum(box.x1, other_x1) - np.maximum(box.x0, other_x0)) *
+                         np.maximum(0, np.minimum(box.y1, other_y1) - np.maximum(box.y0, other_y0)))
+                # Accumulate in reservation order, as Python's sum did, to retain rounding and ties.
+                overlap = np.add.accumulate(areas)[-1]
                 # Nearby clear labels win first. A nearby crowded position with a
                 # leader is preferable to a detached label in an empty region.
                 rank = (0 if overlap == 0 and distance <= 20 else
@@ -152,7 +162,6 @@ def draw_chart(geometry, science, request, palette):
                 score = (rank, overlap, distance)
                 if best is None or score < best[0]:
                     best = (score, dx, dy, box)
-                annotation.remove()
             if best is None:
                 # Clamp a nearby trial into the plot when every preset offset
                 # crosses an edge. This keeps the bounded fallback renderable.
@@ -193,7 +202,8 @@ def draw_chart(geometry, science, request, palette):
                                             shrinkA=0, shrinkB=0, zorder=2.9)
                 ax.add_artist(connector)
                 annotation.leader_patch = connector
-            occupied.append(box.expanded(1.08, 1.2))
+            occupied[occupied_count] = box.expanded(1.08, 1.2).extents
+            occupied_count += 1
     if geometry["sceneType"] == "HorizonView":
         center = geometry["projection"]["azimuthCenterDegrees"]
         ticks = np.linspace(x0, x1, 5)

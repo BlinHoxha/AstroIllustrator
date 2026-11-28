@@ -1,5 +1,23 @@
 # Implementation status and prioritized remaining work
 
+## Label-placement performance — 28 November 2026
+
+AST-ATLAS-PERF-001 caches text bounds per alignment and vectorises overlap calculations
+inside `draw_chart`, retaining candidate order, scoring, fallback and connector rules.
+All 58 comparison renders have identical label decisions, scientific records and SVG bytes;
+the 20 CLI examples also retain identical manifests outside `outputs` and identical SVG/PNG.
+The fresh 28 November capture/compare confirms zero differences against the saved baseline.
+Historical alternating seven-run dense medians are 4.423 s locally, 8.168 s at `beb93aa`
+and 3.964 s at `09131397`; all reference timing checks pass. Timing was not rerun after
+the test-only extension. The approved per-render catalogue HIP sets in two dense tests
+preserve every assertion. The default eight-case dense subset passes 39 tests in
+24.890 s test / 29.777 s wall time, meeting the 60 s target; `ASTRO_FULL_DENSE=1`
+passes 39 tests (32 dense cases) in 31.684 s test / 35.489 s wall time. Both pin
+TEMP/TMP to task scratch. The previous default-suite time blocker is resolved.
+The coordination task holds evidence and the fresh checkpoint for independent review.
+Changes remain uncommitted under Mode B. .NET builds/tests and independent review
+were not run by the executor.
+
 ## Atlas figure standard — 17 November 2026
 
 Round-4 rework adds a leader where a label is at least as close to another

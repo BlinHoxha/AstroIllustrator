@@ -3,6 +3,7 @@ import copy
 from io import BytesIO
 import json
 import math
+import os
 from pathlib import Path
 import struct
 import tempfile
@@ -315,8 +316,9 @@ class AtlasPresentationTests(unittest.TestCase):
                     fig = draw_chart(geometry, science, request, PALETTE)
                     try:
                         all_text = {artist.get_text() for artist in fig.findobj(match=Text)}
+                        catalogued_stars = {x["hip"] for x in catalogue()["stars"]}
                         labelled = {p["name"] for p in geometry["points"] if p["hip"] in REQUIRED_LABEL_HIPS or
-                                    (p["hip"] in {x["hip"] for x in catalogue()["stars"]} and
+                                    (p["hip"] in catalogued_stars and
                                      p["magnitude"] <= AUTOMATIC_LABEL_MAGNITUDE)}
                         self.assertTrue(labelled.issubset(all_text))
                         output = BytesIO()
@@ -326,10 +328,19 @@ class AtlasPresentationTests(unittest.TestCase):
                         plt.close(fig)
 
     def test_dense_horizon_labels_stay_in_plot_and_tied_to_their_stars(self):
+        full_dense = os.environ.get("ASTRO_FULL_DENSE") == "1"
+        representative = {
+            (0, 100, "2027-01-15T20:00:00Z"),
+            (90, 100, "2027-07-15T19:00:00Z"),
+            (180, 180, "2027-01-15T20:00:00Z"),
+            (270, 100, "2027-07-15T19:00:00Z"),
+        }
         for language in ("en", "sq"):
             for center in (0, 90, 180, 270):
                 for field in (100, 180):
                     for instant in ("2027-01-15T20:00:00Z", "2027-07-15T19:00:00Z"):
+                        if not full_dense and (center, field, instant) not in representative:
+                            continue
                         with self.subTest(language=language, azimuth=center, field=field, time=instant):
                             request = example("southern-horizon", language)
                             chart = request["skyChart"]
@@ -342,9 +353,10 @@ class AtlasPresentationTests(unittest.TestCase):
                                 fig.canvas.draw()
                                 ax = fig.axes[0]
                                 renderer = fig.canvas.get_renderer()
+                                catalogued_stars = {x["hip"] for x in catalogue()["stars"]}
                                 expected = {p["name"]: p for p in geometry["points"] if
                                             p["hip"] in REQUIRED_LABEL_HIPS or
-                                            (p["hip"] in {x["hip"] for x in catalogue()["stars"]} and
+                                            (p["hip"] in catalogued_stars and
                                              p["magnitude"] <= AUTOMATIC_LABEL_MAGNITUDE)}
                                 bright = [p for p in geometry["points"] if p["magnitude"] <= 4]
                                 annotations = [item for item in ax.texts if isinstance(item, Annotation)]

@@ -1,11 +1,31 @@
 # AstroIllustrator session handoff
 
+## Label-placement performance — 28 November 2026
+
+AST-ATLAS-PERF-001 is implemented locally with four alignment measurements per star
+label and NumPy overlap calculations. Candidate order, scoring, reservation, fallback,
+leaders and ambiguity rules are preserved. All 58 decision/SVG comparisons and all
+20 CLI manifest/artifact comparisons pass with identical output.
+The prior seven-run timing evidence gives a dense median of 4.423 s versus 8.168 s
+at `beb93aa` and 3.964 s at `09131397` (1.116x pre-ATLAS-001); all three reference
+examples meet their timing limits. Timing was not rerun after the test-only extension.
+The approved extension computes the catalogue HIP set once per render in the two
+dense tests; every assertion is unchanged. Default tests pass 39/39 (eight dense
+cases), 24.890 s test / 29.777 s wall; `ASTRO_FULL_DENSE=1` passes 39/39 (32 dense
+cases), 31.684 s test / 35.489 s wall. TEMP/TMP are pinned to task scratch.
+The fresh capture/compare reports zero differences for all 58 chart renders and
+20 CLI manifests/artifacts against the saved baseline. The former 88.42 s default
+suite blocker is resolved. The coordination task holds evidence and the fresh
+review checkpoint. Work is ready for independent review and remains uncommitted
+under Mode B; .NET builds/tests and independent review were not run by the executor.
+
 ## Atlas figure standard, round-4 rework — 18 November 2026
 
 Labels now receive a leader when another plotted star of magnitude 4 or brighter
 is at least as close to the text box as the labelled star. The plot-edge fallback
 remeasures the box after shifting it. The EngineeringCoordination task Handoff
-holds the verification record and review checkpoint; changes remain uncommitted.
+holds the verification record and review checkpoint; AST-ATLAS-001 was committed,
+merged and pushed as `beb93aa` on 18 November 2026.
 The dense horizon median render time remains 2.23× the baseline in isolated trials;
 this performance regression is provisionally accepted for rework only.
 
@@ -16,7 +36,8 @@ Nearby collision-free positions take priority; a nearby crowded position takes
 priority over a detached clear one. Labels farther than 20 pt from their star
 receive a leader line. A bounded plot-clamped fallback preserves valid renders.
 The EngineeringCoordination AST-ATLAS-001 Handoff records verification and the
-new review checkpoint. All edits remain uncommitted under Mode B.
+new review checkpoint. AST-ATLAS-001 was subsequently committed, merged and pushed
+as `beb93aa` on 18 November 2026.
 
 ## Atlas figure standard — 17 November 2026
 
@@ -25,7 +46,8 @@ deterministic best-effort placement. The 10° static-chart bar now uses the cent
 plate scale exactly. Teaching, separation and schematic diagrams omit redundant
 method lines while preserving catalogue and epoch attribution where applicable.
 The EngineeringCoordination task Handoff records the new comparison and stress
-results, verification and review checkpoint; all work remains uncommitted.
+results, verification and review checkpoint; AST-ATLAS-001 was subsequently
+committed, merged and pushed as `beb93aa` on 18 November 2026.
 
 Rework after independent review corrects five presentation findings: catalogue and
 J2000 attribution now follow figure type, method text uses approved labels, the 10°
@@ -41,7 +63,8 @@ retains English/international fallback, scientific geometry and manifest content
 The PNG export is 300 DPI on a 170 × 247 mm portrait canvas; SVG remains available.
 The corresponding EngineeringCoordination task handoff records the baseline
 comparison, preview review, tests, output sizes and exact review checkpoint.
-The work is uncommitted under Mode B pending Claude's publication and review.
+AST-ATLAS-001 was committed, merged and pushed as `beb93aa` on 18 November 2026
+following publication and review.
 
 ## Atlas terminology catalogue — 17 November 2026
 
