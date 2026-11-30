@@ -21,7 +21,19 @@ CATALOGS = Path(__file__).resolve().parents[1] / "catalogs"
 def digest(value):
     return hashlib.sha256(value).hexdigest()
 
-def render(request, output):
+def _save_pdf(fig, path):
+    with matplotlib.rc_context({"pdf.fonttype": 42}):
+        fig.savefig(path, metadata={"CreationDate": None, "ModDate": None,
+            "Creator": "AstroIllustrator " + __version__, "Producer": "AstroIllustrator"})
+
+
+def render(request, output, formats="svg,png", publication_metadata=None):
+    from .publication import parse_formats
+    formats = parse_formats(formats)
+    publication = None
+    if "pdf" in formats or publication_metadata is not None:
+        from .publication import load_metadata
+        publication = load_metadata(publication_metadata)
     validate(request)
     raw = (CATALOGS / "bright-hyg-v41.json").read_bytes()
     lines_raw = (CATALOGS / "scene-definitions-v1.json").read_bytes()
@@ -36,11 +48,18 @@ def render(request, output):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     try:
-        fig.savefig(output / "chart.svg", metadata={"Date": None, "Creator": "AstroIllustrator " + __version__})
-        fig.savefig(output / "chart.png", dpi=300, metadata={"Software": "AstroIllustrator " + __version__})
+        if "svg" in formats:
+            fig.savefig(output / "chart.svg", metadata={"Date": None, "Creator": "AstroIllustrator " + __version__})
+        if "png" in formats:
+            fig.savefig(output / "chart.png", dpi=300, metadata={"Software": "AstroIllustrator " + __version__})
+        if "pdf" in formats:
+            _save_pdf(fig, output / "chart.pdf")
+        if publication is not None:
+            from .publication import font_records
+            publication["fonts"] = font_records(fig)
     finally:
         plt.close(fig)
-    outputs = [dict(format=fmt, fileName=f"chart.{fmt}", sha256=digest((output / f"chart.{fmt}").read_bytes())) for fmt in ["svg", "png"]]
+    outputs = [dict(format=fmt, fileName=f"chart.{fmt}", sha256=digest((output / f"chart.{fmt}").read_bytes())) for fmt in formats]
     manifest = dict(schemaVersion="2.1", rendererVersion=__version__, request=request, geometryHash=geometry_hash,
         geometry=geometry, scientificResults=science, catalog={k:v for k,v in catalog.items() if k != "stars"},
         catalogSha256=digest(raw), lineSet=definitions, lineSetSha256=digest(lines_raw),
@@ -49,6 +68,8 @@ def render(request, output):
             "Geometric horizon, no terrain, no refraction; no guaranteed naked-eye visibility.",
             "Original line conventions are not IAU boundaries. Star glyphs are not to scale."],
         libraries=dict(astropy=astropy.__version__, numpy=np.__version__, matplotlib=matplotlib.__version__), outputs=outputs)
+    if publication is not None:
+        manifest["publication"] = publication
     (output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     outputs = outputs + [dict(format="manifest", fileName="manifest.json", sha256=digest((output / "manifest.json").read_bytes()))]
     return dict(schemaVersion="2.1", rendererVersion=__version__, geometryHash=geometry_hash, outputs=outputs)
@@ -56,12 +77,14 @@ def render(request, output):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", required=True)
+    parser.add_argument("--formats", default="svg,png", help="Comma-separated output formats: svg,png,pdf (default: svg,png)")
+    parser.add_argument("--publication-metadata", help="Optional publication metadata JSON file")
     args = parser.parse_args()
     try:
         raw = sys.stdin.buffer.read(64_001)
         if len(raw) > 64_000:
             raise ScientificError("Request exceeds 64 KB")
-        result = render(json.loads(raw), args.output_dir)
+        result = render(json.loads(raw), args.output_dir, args.formats, args.publication_metadata)
         print(json.dumps(result))
     except ScientificError as error:
         print(json.dumps(dict(error=type(error).__name__, message=str(error))), file=sys.stderr)

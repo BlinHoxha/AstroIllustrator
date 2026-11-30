@@ -1,5 +1,30 @@
 # Implementation status and prioritized remaining work
 
+## Publication export, rework verification — 30 November 2026
+
+AST-PUB-001 retains the opt-in CLI PDF export and closed publication metadata
+schema. Requirements and installed pinned versions are unchanged.
+The owner-approved baseline-v2 fixture copies 20 unchanged files byte-for-byte
+from the working tree and obtains only __main__.py through git cat-file --filters;
+all 21 files match their baseline blob IDs. The old archive fixture and captures
+remain evidence of the invalid comparison described in review finding F-01.
+Fresh baseline-v2 and working captures report zero differences for 58 chart
+decision/SVG cases and 20 CLI cases, including complete SVG, PNG, manifest and stdout
+bytes. No input, output, hash semantics or production code was changed for rework.
+Both Python suites pass 50/50: default 28.097 s wall (limit 60 s), full dense
+36.006 s wall. End-to-end PDF checks confirm identical geometry/science and
+SVG/PNG bytes, repeatable PDF bytes, embedded TrueType without Type3, MediaBox
+481.88976 x 700.15748 pt, opt-in publication fields,
+caller rights values, metadata errors with exit 2/ScientificError, and resolved
+DejaVu Sans font hashes. Dense-horizon CLI medians over seven alternating pairs
+after warm-up are 4.785105 s default and 5.730370 s with PDF:
+ratio 1.197543, overhead 19.754% (limit 25%).
+Evidence is under `.tools/ast-pub-001/`: commands.jsonl, baseline-v2-record.json,
+differences-v2.json, environment-audit-v2.json, pdf-acceptance-v2.json and timings.json.
+The optional full_cli.py 58-case expansion was not run; it is not used as evidence.
+Changes remain uncommitted in Mode B. Planner publication, independent review
+and reviewer .NET checks remain pending. This records verification facts only.
+
 ## Label-placement performance — 28 November 2026
 
 AST-ATLAS-PERF-001 caches text bounds per alignment and vectorises overlap calculations

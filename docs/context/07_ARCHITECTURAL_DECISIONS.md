@@ -1,5 +1,22 @@
 # Architectural decisions, trade-offs and open choices
 
+Decision, **29 November 2026** (AST-PUB-001, implemented locally): publication export
+is opt-in on the renderer CLI through `--formats` and `--publication-metadata`.
+PDF uses the existing figure/canvas, scoped TrueType embedding and no date metadata.
+Publication declarations use a closed metadata schema and record resolved font hashes;
+omitted rights remain UNKNOWN and omitted validation status remains null. These are
+caller declarations, not renderer clearance decisions. The default schema 2.1 outputs
+are preserved. API/job storage, frontend, print profiles and dependencies are unchanged.
+The publication block defaults to specVersion `1.0`; see the renderer README for its
+fields, limits and null defaults. Independent review and integration remain pending.
+Verification update, **30 November 2026** (F-01): the owner-approved fixture
+method preserves unchanged working-tree bytes and uses checkout filters only for
+the changed CLI file. All 21 blob checks and the fresh 58 + 20 comparison pass
+with zero differences. Both Python suites, end-to-end PDF checks and the seven-pair
+PDF overhead benchmark pass; measurements are in the session handoff. Production
+code, hashing and manifest semantics were retained. The old baseline evidence is
+preserved. No acceptance or clearance decision is recorded.
+
 Checkpoint: 26 October 2026. This captures accessible discussion and inspected decisions;
 it does not invent dates or approval for the original backend build.
 
