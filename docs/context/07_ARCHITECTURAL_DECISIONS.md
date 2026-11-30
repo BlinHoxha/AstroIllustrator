@@ -1,5 +1,24 @@
 # Architectural decisions, trade-offs and open choices
 
+Decision, **30 November 2026** (AST-TERM-002, implemented locally): amended A3
+resolves chart star label text from terminology `internationalName` only when
+the HIP entry has `nameAuthority`; otherwise it retains the catalogue name.
+The international label is identical in en/sq. Only HIP 4427 receives the Tiansi
+override, with IAU WGSN/adoption provenance and historical Cih alias; scientific
+recognition does not grant Albanian linguistic `approved` status.
+Geometry names and hashes stay catalogue-true. Provenance travels with the drawn
+figure, separately from geometry and scientific results; only rendered overrides
+add top-level manifest `labelSources`, after `outputs` and before `publication`.
+Selection and placement rules are preserved, including actual-text extent measurement.
+No public scene currently labels HIP 4427; tests force it without production changes.
+Both 53-test Python suites pass. The worktree-faithful baseline comparison gives
+zero differences for all 58 chart decisions/SVGs and 20 CLI artifact sets,
+including manifest/stdout bytes; evidence is in `.tools/ast-term-002/`.
+The OpenAPI description gap for optional manifest blocks is deferred, as scoped
+in the approved task. No API/.NET/frontend or dependency change. The baseline
+ffe98d8 already integrates AST-PUB-001; older entries below preserve its history.
+Independent review and integration of AST-TERM-002 remain pending.
+
 Decision, **29 November 2026** (AST-PUB-001, implemented locally): publication export
 is opt-in on the renderer CLI through `--formats` and `--publication-metadata`.
 PDF uses the existing figure/canvas, scoped TrueType embedding and no date metadata.

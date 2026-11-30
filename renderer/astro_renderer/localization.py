@@ -50,6 +50,16 @@ def labels(request, terms=None):
 def entity_name(entry, language):
     return entry["displayName"] if language == "sq" and approved(entry) else entry["internationalName"]
 
+def star_label(hip, catalogue_name, terms):
+    """Resolve the same international label in en/sq, with display-only provenance."""
+    entry = next((entry for entry in terms["stars"]
+                  if entry["hip"] == hip and entry.get("nameAuthority")), None)
+    if entry is None:
+        return catalogue_name, None
+    label = entry["internationalName"]
+    return label, dict(hip=hip, label=label, catalogueName=catalogue_name,
+                       termId=entry["id"], nameAuthority=entry["nameAuthority"], adopted=entry["adopted"])
+
 def decimal(value, language, places=1):
     result = f"{value:.{places}f}"
     return result.replace(".", ",") if language == "sq" else result

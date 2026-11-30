@@ -1,5 +1,31 @@
 # AstroIllustrator session handoff
 
+## Controlled star display name — 30 November 2026
+
+AST-TERM-002 is implemented, uncommitted in Mode B on
+`task/AST-TERM-002-tiansi-display-name` at `ffe98d81a55e97b516c8ebb0d3f84f17089e4d6d`.
+Git confirms AST-PUB-001 is integrated in that baseline; older rework entries below
+are historical checkpoints. The amended A3 resolver uses an authority-backed
+terminology international name for chart labels, with catalogue fallback.
+Only HIP 4427 is overridden: Tiansi (IAU WGSN, adopted 2025-11-13), with Cih as
+the historical HYG alias. Geometry point names retain Cih. Rendered overrides
+add `labelSources` after `outputs`, before optional `publication`; other manifests
+omit it. Scientific results, label selection and placement rules are unchanged.
+Verified this session: 53/53 Python tests pass in both modes; default wall
+39.080 s (limit 60 s), full dense 36.332 s. Forced en/sq horizon tests prove SVG
+text, provenance, unchanged geometry/hash/science and clearance from glyphs.
+All 24 baseline renderer files pass Git blob verification using working-tree bytes.
+The 58 chart decisions/SVGs and 20 CLI sets compare with zero differences,
+including SVG/PNG/manifest/stdout bytes; see `.tools/ast-term-002/commands.jsonl`
+and `differences.json`. Scope checks and `git diff --check` pass; catalogue and
+requirements diffs are empty.
+Per-file fixture evidence is `baseline-files.json`; forced review SVG/PNG/manifest
+artifacts are under `.tools/ast-term-002/forced-label/{en,sq}/`.
+IAU identity/source evidence is historical from the approved task, not fetched anew.
+No .NET tests, network, installs or Git writes were performed. Next: planner
+publishes the task handoff, then independent review including .NET and visual checks.
+The additive manifest block remains undocumented in OpenAPI, as scoped in the task.
+
 ## Publication export, rework handoff — 30 November 2026
 
 AST-PUB-001 remains uncommitted on task/AST-PUB-001-pdf-publication-manifest

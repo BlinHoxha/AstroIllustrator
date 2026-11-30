@@ -25,12 +25,21 @@ The following sections reproduce the owner's approved values exactly as recorded
 | --- | --- |
 | A1 | Constellation titles standing alone use the definite form ("Orioni", "Arusha e Vogël"); sentences inflect freely. |
 | A2 | Multi-word proper names capitalise every word except particles ("Arusha e Vogël", "Trekëndëshi Veror"); general terms are lowercase ("poli qiellor verior", "rrethpolar") except at the start of a label. |
-| A3 | Star labels are the catalogue name from `bright-hyg-v41.json`, uninflected. Never invent a star identity. Polaris: canonical scientific label "Polaris"; first educational mention "Polaris (Ylli Polar)" (Kap. 1 §1.8); "Polari" is an Albanian prose/search alias only, never the primary figure label. |
+| A3 | Star labels use the current IAU WGSN name recorded in the controlled terminology layer (`stars[]`, keyed by HIP, with `nameAuthority` and `adopted`); where the terminology layer has no such entry, the catalogue name from `bright-hyg-v41.json` is used, uninflected. Catalogue data are never edited; historical catalogue names are kept as `historicalNames` aliases. Never invent a star identity. Polaris: canonical scientific label "Polaris"; first educational mention "Polaris (Ylli Polar)" (Kap. 1 §1.8); "Polari" is an Albanian prose/search alias only, never the primary figure label. |
 | A4 | Displayed angles: one decimal with an Albanian decimal comma ("42,7°"); full precision in manifests and calculations. |
 | A5 | Dates: "15 janar 2027"; months lowercase: janar, shkurt, mars, prill, maj, qershor, korrik, gusht, shtator, tetor, nëntor, dhjetor. |
 | A6 | Time: 24-hour clock, local time first, then UTC: "15 janar 2027, ora 21:00 (CET, UTC+1) = 20:00 UTC"; summer "(CEST, UTC+2)". |
 | A7 | Calculations use the verified IANA time-zone rules (tzdb has no `Europe/Pristina`; Kosovo maps to `Europe/Belgrade`, verified with tzdata 2026e). Dated figures display the Albanian location name, CET/CEST and the resolved UTC offset; the IANA identifier appears in the manifest only. |
 | A8 | Albanian location name "Prishtina". "42,7° V, 21,2° L, 600 m" are representative display values, shown only when they are the display rounding of the actual observation parameters. Calculations always use the full-precision request parameters, never display-rounded values. |
+
+Revision, **30 November 2026**, AST-TERM-002: A3 implements the owner's 29 November amendment.
+Only HIP 4427 (HR 264, γ Cas) receives a terminology label override: "Tiansi", IAU WGSN,
+adopted 2025-11-13, as recorded in the IAU announcement of 12 February 2026.
+"Cih" remains the HYG v4.1 historical alias and the scientific geometry point name.
+The international name is identical in en and sq; `status: international` records scientific
+recognition separately from Albanian linguistic approval. Terminology stays at integer version 1.
+Only rendered overrides add manifest `labelSources`, after `outputs` and before optional
+`publication`; otherwise existing manifests retain their bytes. No default scene labels HIP 4427.
 
 ### W1-B Existing renderer strings
 

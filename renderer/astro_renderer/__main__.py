@@ -68,6 +68,8 @@ def render(request, output, formats="svg,png", publication_metadata=None):
             "Geometric horizon, no terrain, no refraction; no guaranteed naked-eye visibility.",
             "Original line conventions are not IAU boundaries. Star glyphs are not to scale."],
         libraries=dict(astropy=astropy.__version__, numpy=np.__version__, matplotlib=matplotlib.__version__), outputs=outputs)
+    if getattr(fig, "label_sources", None):
+        manifest["labelSources"] = fig.label_sources
     if publication is not None:
         manifest["publication"] = publication
     (output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")

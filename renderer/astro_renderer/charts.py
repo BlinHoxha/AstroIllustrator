@@ -7,7 +7,7 @@ from astropy.wcs import WCS
 
 from .astronomy import observer_positions
 from .contracts import ScientificError, selected_codes
-from .localization import labels, catalogue, entity_name, angle, decimal, coordinate_note, time_note, attribution
+from .localization import labels, catalogue, entity_name, star_label, angle, decimal, coordinate_note, time_note, attribution
 
 AUTOMATIC_LABEL_MAGNITUDE = 1.5
 REQUIRED_LABEL_HIPS = {27989, 24436, 25336, 27366, 26727, 26311, 25930,
@@ -91,6 +91,7 @@ def draw_chart(geometry, science, request, palette):
     text = labels(request, terms)
     chart = request["skyChart"]
     fig, ax = plt.subplots(figsize=(170 / 25.4, 247 / 25.4), facecolor=palette["background"])
+    fig.label_sources = []
     ax.set_facecolor(palette["background"])
     ax.set_position([0.10, 0.31, 0.80, 0.55])
     points = {p["hip"]: p for p in geometry["points"]}
@@ -128,7 +129,9 @@ def draw_chart(geometry, science, request, palette):
                     for sx, sy in ((1, 1), (-1, 1), (1, -1), (-1, -1), (1, 0), (-1, 0), (0, 1), (0, -1))]
         belt_offsets = {25930: (18, 18), 26311: (-18, -7), 26727: (-18, -18)}
         for p in labelled:
-            name = p["name"]  # The catalogue name is the canonical star label (A3).
+            name, source = star_label(p["hip"], p["name"], terms)
+            if source is not None:
+                fig.label_sources.append(source)
             candidates = [belt_offsets[p["hip"]]] + offsets if p["hip"] in belt_offsets else offsets
             star_x, star_y = ax.transData.transform((p["x"], p["y"]))
             base_boxes = {}

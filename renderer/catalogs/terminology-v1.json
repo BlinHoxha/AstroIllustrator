@@ -2116,10 +2116,13 @@
       "id": "HIP_4427",
       "hip": 4427,
       "constellation": "CAS",
-      "internationalName": "Cih",
-      "displayName": "Cih",
+      "internationalName": "Tiansi",
+      "displayName": "Tiansi",
       "status": "international",
-      "source": "Appendix B; bright-hyg-v41.json, international name kept",
+      "nameAuthority": "IAU WGSN",
+      "adopted": "2025-11-13",
+      "historicalNames": [{"name": "Cih", "source": "HYG v4.1"}],
+      "source": "IAU announcement, 12 February 2026: Tiansi = HR 264 = HIP 4427 = gamma Cas; IAU WGSN adopted 2025-11-13",
       "visualMagnitude": 2.15,
       "maxAltitudeFromPrishtina": "71.9° (circumpolar)",
       "roles": "bright ≤2.5"
@@ -2949,7 +2952,7 @@
         },
         {
           "hip": 4427,
-          "internationalName": "Cih"
+          "internationalName": "Tiansi"
         }
       ]
     }

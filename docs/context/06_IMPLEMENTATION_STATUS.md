@@ -1,5 +1,27 @@
 # Implementation status and prioritized remaining work
 
+## Controlled star display name — 30 November 2026
+
+AST-TERM-002 implements amended A3 for chart label text only. HIP 4427 resolves
+to Tiansi in en and sq; Cih remains the catalogue geometry name and a historical
+terminology alias. IAU authority/adoption metadata is separate from Albanian
+linguistic approval; status stays `international`, terminology stays version 1.
+Only labels that use an override add manifest `labelSources`, ordered after
+`outputs` and before optional `publication`. Scientific results, hashing,
+catalogue data, selection thresholds and placement rules remain unchanged.
+Verified this session: 53/53 tests pass in default (39.080 s wall, limit 60 s)
+and full-dense (36.332 s wall) modes. New tests cover all other catalogue HIP
+fallbacks, metadata, catalogue hash, forced en/sq SVG text, provenance order,
+unchanged geometry/hash/science and label clearance. All 24 baseline renderer
+files pass worktree-faithful Git blob verification.
+The 58 chart decisions/SVGs and 20 CLI sets compare with zero differences,
+including SVG/PNG/manifest/stdout bytes. Scope checks and `git diff --check`
+pass; catalogue and requirements diffs are empty. Per-command evidence is in
+`.tools/ast-term-002/commands.jsonl`; comparison details are in `differences.json`.
+The task remains uncommitted in Mode B at baseline ffe98d8 (which already includes
+AST-PUB-001). Independent review, .NET pass-through tests and visual acceptance
+remain pending. No API, frontend, dependency or production label-selection change.
+
 ## Publication export, rework verification — 30 November 2026
 
 AST-PUB-001 retains the opt-in CLI PDF export and closed publication metadata
