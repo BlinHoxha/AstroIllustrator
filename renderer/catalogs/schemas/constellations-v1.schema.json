@@ -1,0 +1,362 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "registryVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "constellations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "iau": {
+            "type": "string",
+            "minLength": 1
+          },
+          "latin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "termId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "principalStars": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "uniqueItems": true
+          },
+          "lineSets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "const": "educational-pattern"
+                },
+                "authorship": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "justification": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "licence": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "datasetRef": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "edges": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "uniqueItems": true
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "id",
+                "version",
+                "kind",
+                "authorship",
+                "justification",
+                "licence"
+              ],
+              "additionalProperties": false,
+              "oneOf": [
+                {
+                  "required": [
+                    "datasetRef"
+                  ],
+                  "not": {
+                    "required": [
+                      "edges"
+                    ]
+                  }
+                },
+                {
+                  "required": [
+                    "edges"
+                  ],
+                  "not": {
+                    "required": [
+                      "datasetRef"
+                    ]
+                  }
+                }
+              ]
+            },
+            "maxItems": 1
+          },
+          "boundary": {
+            "type": "object",
+            "properties": {
+              "available": {
+                "const": false
+              },
+              "datasetRef": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "available",
+              "datasetRef"
+            ],
+            "additionalProperties": false
+          },
+          "capabilities": {
+            "type": "object",
+            "properties": {
+              "scenes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "SingleConstellation",
+                    "MultipleConstellations",
+                    "HorizonView",
+                    "Asterism"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "projections": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Gnomonic",
+                    "AltitudeAzimuth"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "scenes",
+              "projections"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "code",
+          "iau",
+          "latin",
+          "termId",
+          "principalStars",
+          "lineSets",
+          "boundary",
+          "capabilities"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 88,
+      "maxItems": 88
+    },
+    "asterisms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "termId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parentConstellations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "authorship": {
+            "type": "string",
+            "minLength": 1
+          },
+          "justification": {
+            "type": "string",
+            "minLength": 1
+          },
+          "licence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capabilities": {
+            "type": "object",
+            "properties": {
+              "scenes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "SingleConstellation",
+                    "MultipleConstellations",
+                    "HorizonView",
+                    "Asterism"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "projections": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Gnomonic",
+                    "AltitudeAzimuth"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "scenes",
+              "projections"
+            ],
+            "additionalProperties": false
+          },
+          "datasetRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stars": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "code",
+          "termId",
+          "parentConstellations",
+          "authorship",
+          "justification",
+          "licence",
+          "capabilities"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "datasetRef"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "edges"
+                  ]
+                },
+                {
+                  "required": [
+                    "stars"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "required": [
+              "stars",
+              "edges"
+            ],
+            "not": {
+              "required": [
+                "datasetRef"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "identities": {
+          "const": "terminology-v1.json"
+        },
+        "catalogue": {
+          "const": "bright-hyg-v41.json"
+        },
+        "legacyDefinitions": {
+          "const": "scene-definitions-v1.json"
+        }
+      },
+      "required": [
+        "identities",
+        "catalogue",
+        "legacyDefinitions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "registryVersion",
+    "constellations",
+    "asterisms",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "constellations-v1.schema.json",
+  "title": "AstroIllustrator constellation registry v1",
+  "description": "Hand-written registry.py is authoritative validation (D-REG-2). Additional semantic rules: exactly the 88 terminology/catalogue identities; code/iau/termId and asterism codes unique; identity fields equal terminology; termIds exist; datasetRef names this code in scene-definitions-v1.json and resolves exactly once; no mixed sources or multiple line sets; non-empty edges unique ignoring direction; all HIP references/endpoints exist in bright-hyg and belong to the constellation or asterism parents, and asterism endpoints occur in its stars; parent codes match a legacy reference. Scenes require a resolved definition and must be constellation scenes for constellations, Asterism for asterisms. Projections equal those required by scenes (Gnomonic for static scenes, AltitudeAzimuth for HorizonView); boundary unavailable. Strings must contain non-whitespace. Registry UTF-8 bytes use LF; deterministic errors name entry, field, rule."
+}

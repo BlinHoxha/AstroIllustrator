@@ -1,0 +1,17 @@
+{
+  "code": "AND",
+  "principalStars": [677, 5447],
+  "lineSet": {
+    "id": "test-only-and-pair",
+    "version": "1",
+    "kind": "educational-pattern",
+    "edges": [[677, 5447]],
+    "authorship": "Test fixture only",
+    "justification": "Exercise native resolution; not atlas data.",
+    "licence": "Test fixture only; no publication permission implied."
+  },
+  "capabilities": {
+    "scenes": ["SingleConstellation", "MultipleConstellations", "HorizonView"],
+    "projections": ["Gnomonic", "AltitudeAzimuth"]
+  }
+}

@@ -66,7 +66,7 @@ public sealed class OllamaChartProposalTests
     public void Context_bound_matches_the_interpreter_prompt_and_three_byte_description()
     {
         string instructions = (string)typeof(ChartProposalInterpreter)
-            .GetField("Instructions", BindingFlags.NonPublic | BindingFlags.Static)!.GetRawConstantValue()!;
+            .GetField("Instructions", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null)!;
         Assert.Equal(AiCostCalculator.EstimateInputTokensUpperBound(instructions, new string('€', 2000)),
             ChartProposalInterpreter.MaxInputTokenBound(2000));
         Assert.True(ChartProposalInterpreter.MaxInputTokenBound(2000) + 512 <= 8192);

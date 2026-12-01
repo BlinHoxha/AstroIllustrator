@@ -704,6 +704,84 @@
         }
       }
     },
+    "/api/capabilities/constellations": {
+      "get": {
+        "tags": [
+          "AstroIllustrator.Api"
+        ],
+        "description": "All 88 recognised IAU constellations. Names use the approved Albanian term or international fallback; albanianStatus retains editorial status. Line definitions, asterisms, boundaries, scenes and projections are distinct. A code is executable only for its listed scenes. Code fields are strings; registry data additions do not change this schema.",
+        "operationId": "GetConstellationCapabilities",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConstellationRegistryResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error (ProblemDetails with traceId).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "title": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "nullable": true
+                    },
+                    "detail": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "traceId": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "jobId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "nullable": true
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/constellations": {
       "get": {
         "tags": [
@@ -3085,6 +3163,40 @@
   },
   "components": {
     "schemas": {
+      "AsterismRegistryCapability": {
+        "required": [
+          "code",
+          "names",
+          "parentConstellations",
+          "rendering",
+          "projections"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "names": {
+            "$ref": "#/components/schemas/RegistryNames"
+          },
+          "parentConstellations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rendering": {
+            "$ref": "#/components/schemas/RenderingCapability"
+          },
+          "projections": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "AsterismResponse": {
         "required": [
           "code",
@@ -3125,6 +3237,23 @@
                 "format": "int32"
               }
             }
+          }
+        },
+        "additionalProperties": false
+      },
+      "BoundaryCapability": {
+        "required": [
+          "available",
+          "datasetRef"
+        ],
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "datasetRef": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -3327,6 +3456,86 @@
           },
           "provider": {
             "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ConstellationCapability": {
+        "required": [
+          "iau",
+          "code",
+          "latin",
+          "names",
+          "lineDefinitions",
+          "boundary",
+          "rendering",
+          "projections",
+          "asterisms"
+        ],
+        "type": "object",
+        "properties": {
+          "iau": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "latin": {
+            "type": "string"
+          },
+          "names": {
+            "$ref": "#/components/schemas/RegistryNames"
+          },
+          "lineDefinitions": {
+            "$ref": "#/components/schemas/LineDefinitionsCapability"
+          },
+          "boundary": {
+            "$ref": "#/components/schemas/BoundaryCapability"
+          },
+          "rendering": {
+            "$ref": "#/components/schemas/RenderingCapability"
+          },
+          "projections": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "asterisms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "ConstellationRegistryResponse": {
+        "required": [
+          "schemaVersion",
+          "registryVersion",
+          "constellations",
+          "asterisms"
+        ],
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "type": "string"
+          },
+          "registryVersion": {
+            "type": "string"
+          },
+          "constellations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConstellationCapability"
+            }
+          },
+          "asterisms": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AsterismRegistryCapability"
+            }
           }
         },
         "additionalProperties": false
@@ -3867,6 +4076,25 @@
         "additionalProperties": false,
         "description": "Exactly one non-null matching scientific payload. Omitted scalar properties retain schema 2.1 defaults; unknown members are rejected. Further scene-dependent rules are enforced by the backend validator."
       },
+      "LineDefinitionsCapability": {
+        "required": [
+          "available",
+          "lineSetIds"
+        ],
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "lineSetIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "ObservationCoverage": {
         "required": [
           "nominalStartYear",
@@ -4180,6 +4408,26 @@
         },
         "additionalProperties": false
       },
+      "RegistryNames": {
+        "required": [
+          "international",
+          "albanian",
+          "albanianStatus"
+        ],
+        "type": "object",
+        "properties": {
+          "international": {
+            "type": "string"
+          },
+          "albanian": {
+            "type": "string"
+          },
+          "albanianStatus": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "RenderJob": {
         "required": [
           "id",
@@ -4459,6 +4707,21 @@
           "Failed",
           "Cancelled"
         ]
+      },
+      "RenderingCapability": {
+        "required": [
+          "scenes"
+        ],
+        "type": "object",
+        "properties": {
+          "scenes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
       },
       "ResolvedTimeResponse": {
         "required": [

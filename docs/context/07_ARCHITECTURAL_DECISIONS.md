@@ -1,5 +1,44 @@
 # Architectural decisions, trade-offs and open choices
 
+Decision, **1 December 2026** (AST-ATLAS-REG-001, R2, uncommitted Mode B):
+`constellations-v1.json` owns identities and capabilities for all 88 constellations.
+Recognition does not imply line definitions, rendering or boundaries. A scene is
+executable only where listed, with Gnomonic for static scenes and AltitudeAzimuth
+for HorizonView. Only the existing five constellations and Summer Triangle render.
+The registry imports terminology identities and cross-checks the bundled catalogue.
+
+D-REG-1 Option B freezes `scene-definitions-v1.json` as the legacy compatibility
+source. References resolve through the same API as registry-native definitions;
+no edges are copied or added to the legacy dataset. Native principal/asterism stars
+drive required labels, and titles resolve through termId, so future definitions
+need data and regeneration without new selection branches. Legacy licence
+metadata records the absence of an explicit grant instead of inventing one.
+
+Legacy-only manifests remain byte-identical. Native use adds `registryDefinitions`
+immediately after `lineSetSha256`, containing registryPath, schemaVersion,
+registryVersion, registrySha256 (LF bytes) and used definitions in request order.
+Each used record has kind, code, legacy/registry source and definitionSha256
+(sorted-key compact JSON, UTF-8, ensure_ascii=False). Mixed use identifies both
+sources; lineSet and lineSetSha256 retain their legacy meaning. Test fixtures
+exercise native and mixed rendering; no native production line set is added.
+
+D-REG-2 uses explicit Python validation with controlled entry/field/rule errors,
+without a new schema dependency. JSON Schema documents the same structural and
+semantic rules; tests enforce every required field, both source variants and HIP,
+edge, identity, reference and capability integrity. The loader caches one registry.
+E72 keeps deterministic generated C# sets in Git: sorted, LF, version/hash header,
+GeneratedCode, no line data. Python regeneration and .NET parity detect drift.
+API validators and proposals consume these sets; AI names come from terminology
+via the registry while the existing never-invent rules remain verbatim.
+
+`GET /api/capabilities/constellations` exposes all 88 with separate capability
+levels and approved Albanian/international fallback names. Existing definition
+endpoints keep their bytes. Codes remain OpenAPI strings. A fixture test asserts
+that new renderable data changes endpoint data while OpenAPI stays identical.
+The snapshot addition was generated offline from the new DTOs; live drift and
+.NET tests remain reviewer checks under Option C (build only in Codex).
+No dependency, framework, frontend, protected dataset or science change.
+
 Decision, **30 November 2026** (AST-TERM-002, implemented locally): amended A3
 resolves chart star label text from terminology `internationalName` only when
 the HIP entry has `nameAuthority`; otherwise it retains the catalogue name.

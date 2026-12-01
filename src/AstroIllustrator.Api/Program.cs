@@ -116,9 +116,10 @@ using (var scope = app.Services.CreateScope())
 
 app.MapGet("/health/live", () => Results.Ok(new HealthResponse("Healthy")))
     .WithName("GetLiveness").Produces<HealthResponse>();
-using var definitions = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "renderer", "catalogs", "scene-definitions-v1.json")));
-var constellations = definitions.RootElement.GetProperty("constellations").Deserialize<ConstellationResponse[]>(PythonRendererClient.JsonOptions)!;
-var asterisms = definitions.RootElement.GetProperty("asterisms").Deserialize<AsterismResponse[]>(PythonRendererClient.JsonOptions)!;
+var registry = new RegistryCatalog(root);
+app.MapConstellationCapabilities(registry);
+var constellations = registry.Constellations;
+var asterisms = registry.Asterisms;
 app.MapGet("/api/constellations", () => Results.Ok(constellations)).WithName("GetConstellations").Produces<ConstellationResponse[]>();
 app.MapGet("/api/asterisms", () => Results.Ok(asterisms)).WithName("GetAsterisms").Produces<AsterismResponse[]>();
 app.MapGet("/api/diagram-templates", () => Results.Ok(new[]

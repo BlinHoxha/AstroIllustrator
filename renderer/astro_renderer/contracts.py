@@ -4,11 +4,12 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError, reset_tzpath
 import math
 from pathlib import Path
 import tzdata
+from .registry import get_registry
 
 # Use the locked tzdata package on every OS rather than an unversioned system tzdb.
 reset_tzpath([str(Path(tzdata.__file__).parent / "zoneinfo")])
 
-CONSTELLATIONS = {"ORI", "UMI", "LYR", "CYG", "AQL"}
+CONSTELLATIONS = set(get_registry().codes("SingleConstellation"))
 DIAGRAMS = {"StarAltitude", "PolarisLatitude", "AltitudeAzimuth", "AngularSeparation"}
 
 class ScientificError(ValueError):
@@ -77,13 +78,15 @@ def validate(request):
         fields(chart, "sceneType constellationCode constellationCodes asterismCode projection magnitudeLimit observer timeUtc timeReference azimuthCenterDegrees fieldOfViewDegrees")
         require(not (chart.get("constellationCode") is not None and chart.get("constellationCodes") is not None), "Conflicting constellation selectors")
         codes = selected_codes(chart)
-        require(isinstance(codes, list) and 1 <= len(codes) <= 5 and all(isinstance(c, str) and c in CONSTELLATIONS for c in codes) and len(set(codes)) == len(codes), "Invalid constellation codes")
+        registry = get_registry()
+        allowed = registry.codes(chart.get("sceneType")) if chart.get("sceneType") in {"SingleConstellation", "MultipleConstellations", "HorizonView"} else registry.codes("SingleConstellation")
+        require(isinstance(codes, list) and 1 <= len(codes) <= 5 and all(isinstance(c, str) and c in allowed for c in codes) and len(set(codes)) == len(codes), "Invalid constellation codes")
         scene = chart.get("sceneType")
         require(scene in {"SingleConstellation", "MultipleConstellations", "Asterism", "HorizonView"}, "Unsupported scene")
         require(scene != "SingleConstellation" or len(codes) == 1, "SingleConstellation needs one code")
         require(scene != "MultipleConstellations" or len(codes) >= 2, "MultipleConstellations needs at least two codes")
-        require(chart.get("asterismCode") in {None, "SummerTriangle"}, "Unsupported asterism")
-        require(scene != "Asterism" or (chart.get("asterismCode") == "SummerTriangle" and chart.get("constellationCode") is None and chart.get("constellationCodes") is None), "Asterism selects its own constellations")
+        require(chart.get("asterismCode") is None or chart.get("asterismCode") in registry.codes("Asterism", "asterism"), "Unsupported asterism")
+        require(scene != "Asterism" or (chart.get("asterismCode") in registry.codes("Asterism", "asterism") and chart.get("constellationCode") is None and chart.get("constellationCodes") is None), "Asterism selects its own constellations")
         require(finite(chart.get("magnitudeLimit"), 2, 6.5), "Magnitude limit must be between 2 and 6.5")
         if scene == "HorizonView":
             require(chart.get("projection") == "AltitudeAzimuth", "HorizonView requires AltitudeAzimuth")

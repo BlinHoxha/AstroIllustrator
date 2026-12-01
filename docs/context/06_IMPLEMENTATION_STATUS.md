@@ -1,5 +1,45 @@
 # Implementation status and prioritized remaining work
 
+## Constellation registry — 1 December 2026
+
+Blocked at the final coordination audit: EC main advanced during execution from
+55ef5f0 through 181c178, which modifies AGENTS.md, PROJECTS.md and README.md.
+The owner required all commits after reopen db8cb192 to touch only other projects'
+task records. Work is preserved; owner reconciliation and reopening are required.
+
+AST-ATLAS-REG-001 is implemented, uncommitted in Mode B at baseline
+fd4718051de308a2d2dbe76378e26df28d6977c6 on its recorded task branch. The versioned
+registry lists all 88 terminology/catalogue identities, retaining only the existing
+five constellation patterns and Summer Triangle as legacy references. Python
+validates and resolves both legacy and native definitions; code/capability sets
+are generated for .NET validation and AI proposals. Native fixtures exercise
+rendering, required labels and complete manifest provenance without adding real
+line definitions. The new capability endpoint separates recognised identities,
+line definitions, asterisms, scenes, projections and unavailable boundaries.
+Code fields remain OpenAPI strings; existing definition response shapes remain.
+
+Verified this session: 64/64 Python tests pass in default (40.073962 s wall,
+limit 60 s) and ASTRO_FULL_DENSE=1 (52.888465 s wall) modes. A fresh-process
+registry load takes 42.4651 ms (limit 50 ms). An earlier exploratory first load
+was 75.6363 ms; five subsequent measurements were 37.1340–42.5460 ms.
+The worktree-faithful baseline verifies all 25 renderer files against Git blobs;
+the 58 decisions/SVGs and 20 CLI sets compare with zero differences, including
+SVG, PNG, manifest and stdout bytes. Regeneration is covered by the Python suite.
+The exact prescribed no-restore Release build passes (30.843338 s, zero warnings
+and errors), including the new .NET tests. Prepared assets pass all 11 predicate
+fixtures, 40 file fingerprints and 10 asset checks. No restore or dotnet test ran.
+
+Evidence uses new `-rework-2` names under `.tools/ast-atlas-reg-001/`, including
+commands-rework-2.jsonl, baseline-files-rework-2.json and differences-rework-2.json.
+Earlier blocked-session and planner evidence is preserved. The existing Ollama
+prompt-bound assertion now reads the generated-list instruction field with
+GetValue(null), replacing its assumption that the old whitelist was constant.
+All other existing test files remain unchanged. The OpenAPI addition was generated
+offline from the new DTOs, preserving existing snapshot bytes; live snapshot drift,
+endpoint byte tests, .NET parity and independent regression are reviewer checks.
+No frontend, dependency, protected dataset or astronomical calculation change.
+Independent R2 review and all commit/merge/push gates remain outstanding.
+
 ## Controlled star display name — 30 November 2026
 
 AST-TERM-002 implements amended A3 for chart label text only. HIP 4427 resolves

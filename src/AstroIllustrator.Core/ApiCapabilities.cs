@@ -18,7 +18,7 @@ public sealed record RenderSceneMetadata(string IllustrationType, string SceneTy
             {
                 var codes = chart.ConstellationCodes ?? (chart.ConstellationCode is { } code ? [code]
                     : chart.SceneType == "SingleConstellation" ? new[] { "ORI" } : []);
-                if (codes.Any(code => !IllustrationValidator.ConstellationCodes.Contains(code))) return null;
+                if (codes.Any(code => !ConstellationRegistry.ConstellationCodesForScene(chart.SceneType).Contains(code))) return null;
                 return new("SkyChart", chart.SceneType, null, null, codes,
                     chart.AsterismCode, request.Language, request.Preset);
             }

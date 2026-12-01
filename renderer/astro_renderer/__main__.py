@@ -15,6 +15,7 @@ from . import __version__
 from .contracts import validate, ScientificError
 from .charts import project, chart_scene, draw_chart
 from .diagrams import diagram_scene, draw_diagram
+from .registry import get_registry
 
 CATALOGS = Path(__file__).resolve().parents[1] / "catalogs"
 
@@ -63,6 +64,7 @@ def render(request, output, formats="svg,png", publication_metadata=None):
     manifest = dict(schemaVersion="2.1", rendererVersion=__version__, request=request, geometryHash=geometry_hash,
         geometry=geometry, scientificResults=science, catalog={k:v for k,v in catalog.items() if k != "stars"},
         catalogSha256=digest(raw), lineSet=definitions, lineSetSha256=digest(lines_raw),
+        **({"registryDefinitions": provenance} if (provenance := get_registry().provenance(request)) else {}),
         scientificAssumptions=["Catalog interpreted as ICRS J2000; static charts are not current observed skies.",
             "Observer transforms use angular proper motion; no stellar parallax or perspective acceleration.",
             "Geometric horizon, no terrain, no refraction; no guaranteed naked-eye visibility.",

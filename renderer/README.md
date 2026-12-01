@@ -1,5 +1,71 @@
 # Renderer CLI
 
+The authoritative [constellation registry](catalogs/constellations-v1.json) records
+all 88 IAU identities from the bundled terminology and HYG catalogue. Recognition,
+line availability, asterisms, executable scenes, projections and boundaries are
+separate capabilities. Only ORI, UMI, LYR, CYG, AQL and SummerTriangle currently
+render; all boundaries are unavailable. A recognised code alone is insufficient
+for rendering. Static scenes use Gnomonic; HorizonView uses AltitudeAzimuth.
+
+`astro_renderer.registry` loads and validates once, with no new dependency.
+`RegistryError` identifies the entry, field and failed rule. Its companion
+[schema](catalogs/schemas/constellations-v1.schema.json) documents required fields,
+types and semantic integrity rules: exactly the terminology/catalogue identity
+set; unique identities; supported scenes/projections; one unambiguous definition;
+nonempty, undirected-unique edges; existing HIPs belonging to the constellation
+or asterism parents; capabilities consistent with definitions; unknown fields
+rejected. Tests remove every schema-required field, including native variants.
+
+The frozen `scene-definitions-v1.json` still supplies the five legacy patterns
+and Summer Triangle through `datasetRef`; no edges are copied to the registry.
+`resolve(kind, code)` returns the same renderer structures for references and
+native definitions. Native principal stars and asterism stars also supply
+required labels. Future definitions go into the registry, with authored metadata;
+they do not require a new renderer code path. Legacy licence metadata explicitly
+records that the source specifies no licence and grants no additional rights.
+
+The API exposes `GET /api/capabilities/constellations`, listing all 88 entries
+with `lineDefinitions`, `boundary`, `rendering.scenes`, `projections` and asterism
+membership. `names.albanian` uses the approved display name or international
+fallback; `albanianStatus` retains terminology status. Only listed scenes are
+executable. Existing `/api/constellations` and `/api/asterisms` keep their shapes,
+ordering and edges. OpenAPI code fields remain strings. Adding renderable registry
+data changes capability data without changing the capability response schema.
+
+Regenerate the committed C# capability sets using the pinned Python executable
+and `tools/generate_registry_dotnet.py` from the repository root. The generated
+header records versions and the SHA-256 of LF registry bytes. It contains code
+and capability sets, with no legacy line data. Never edit it directly; the Python
+regeneration test and reviewer .NET parity test detect drift.
+
+## Registry definition provenance
+
+Legacy-only requests keep byte-identical manifests, including `lineSet` (the
+complete frozen dataset) and `lineSetSha256`, with no new key. When any rendered
+definition is native, the manifest adds `registryDefinitions` immediately after
+`lineSetSha256`:
+
+```json
+{
+  "registryPath": "renderer/catalogs/constellations-v1.json",
+  "schemaVersion": "1.0.0",
+  "registryVersion": "2026.1",
+  "registrySha256": "<SHA-256 of LF registry bytes>",
+  "used": [
+    {"kind": "constellation", "code": "ORI", "source": "legacy", "definitionSha256": "<hash>"},
+    {"kind": "constellation", "code": "AND", "source": "registry", "definitionSha256": "<hash>"}
+  ]
+}
+```
+
+AND above is a test-only fixture, not an enabled production definition. `used`
+records every definition actually used, including legacy definitions, in request
+order (asterism parent outlines first, then the asterism; an all-sky horizon uses
+registry scene order). Definition hashes use resolved structures encoded as
+sorted-key, compact JSON (`separators=(",", ":")`, `ensure_ascii=False`), UTF-8.
+This identifies native content without changing the legacy dataset's provenance.
+It adds no request field or scientific geometry field.
+
 Run from `renderer` using the prepared, pinned virtual environment. The request is
 schema 2.1 JSON on stdin; stdout is the artifact descriptor JSON. For example, in
 PowerShell:

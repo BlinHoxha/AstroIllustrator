@@ -1,5 +1,48 @@
 # AstroIllustrator session handoff
 
+## Constellation registry — 1 December 2026
+
+Execution stopped at the final coordination audit: after the initial clean check
+at EC 55ef5f0, main advanced through 181c178 (AGENTS.md, PROJECTS.md, README.md).
+This violates the owner's condition that commits after reopen db8cb192 touch only
+other projects' task records. The task is blocked, with work preserved; the owner
+must reconcile the new coordination state and reopen before execution resumes.
+
+AST-ATLAS-REG-001 is implemented and uncommitted in Mode B on
+`task/AST-ATLAS-REG-001-constellation-registry` at
+`fd4718051de308a2d2dbe76378e26df28d6977c6`. Git confirms AST-TERM-002 is integrated;
+the older handoffs below preserve their historical pre-integration states.
+The registry imports 88 identities from terminology and cross-checks the HYG codes.
+Only the existing five constellation definitions and Summer Triangle render,
+resolved by references to the unchanged legacy dataset. The hand-written validator,
+generic resolver, native fixture provenance and generated .NET sets are implemented.
+Native stars supply required labels; titles use termId. New data needs no new scene
+selection branch. The capability API distinguishes recognition from execution.
+Existing endpoints retain their response types and ordering; code schemas remain strings.
+Default requests add no manifest key; native use adds registryDefinitions directly
+after lineSetSha256 with registry and canonical resolved-definition hashes.
+
+Verified: 64/64 Python tests in default (40.073962 s wall) and full dense
+(52.888465 s wall), fresh-process registry load 42.4651 ms, generator parity,
+all 25 baseline file/blob checks, and zero differences across 58 decision/SVG
+cases plus 20 complete CLI sets. The no-restore Release solution build passes
+with zero warnings/errors (30.843338 s); new .NET tests compile. Prepared-assets
+verification passes 11 fixtures, 40 files and 10 assets. An earlier exploratory
+load measured 75.6363 ms; subsequent measurements and final load meet 50 ms.
+Commands, exact cwd/exit/durations, fixture hashes and comparison evidence are
+under `.tools/ast-atlas-reg-001/` with new `-rework-2` names. Old evidence is preserved.
+
+Not run: dotnet test, live OpenAPI drift, independent endpoint byte/parity tests,
+independent regression and visual/editorial acceptance. The additive snapshot was
+generated offline from DTOs; the reviewer must run its live drift test. Only one
+existing test assertion changed: Ollama prompt reflection reads the generated-list
+field instead of a constant. No restore, install, network, escalation or Git write.
+AI-Framework remains read-only except build-generated ignored bin/obj output.
+The coordination task has the frozen review checkpoint, integrity evidence and
+Codex session path. Next: owner resolves the coordination-state blocker and
+planner publishes this blocked handoff; independent R2 review follows reopening. No
+commit/merge/push approval is granted by this handoff.
+
 ## Controlled star display name — 30 November 2026
 
 AST-TERM-002 is implemented, uncommitted in Mode B on

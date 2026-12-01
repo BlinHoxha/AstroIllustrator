@@ -1,0 +1,1527 @@
+{
+  "schemaVersion": "1.0.0",
+  "registryVersion": "2026.1",
+  "constellations": [
+    {
+      "code": "ORI",
+      "iau": "Ori",
+      "latin": "Orion",
+      "termId": "ORI",
+      "principalStars": [],
+      "lineSets": [
+        {
+          "id": "ORI-legacy-v1",
+          "version": "1",
+          "kind": "educational-pattern",
+          "datasetRef": "scene-definitions-v1.json#ORI",
+          "authorship": "AstroIllustrator (original minimal educational conventions)",
+          "justification": "Compatibility reference to the frozen v1 guide; not IAU boundaries.",
+          "licence": "Not specified in legacy dataset; this reference grants no additional rights."
+        }
+      ],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [
+          "SingleConstellation",
+          "MultipleConstellations",
+          "HorizonView"
+        ],
+        "projections": [
+          "Gnomonic",
+          "AltitudeAzimuth"
+        ]
+      }
+    },
+    {
+      "code": "UMI",
+      "iau": "UMi",
+      "latin": "Ursa Minor",
+      "termId": "UMI",
+      "principalStars": [],
+      "lineSets": [
+        {
+          "id": "UMI-legacy-v1",
+          "version": "1",
+          "kind": "educational-pattern",
+          "datasetRef": "scene-definitions-v1.json#UMI",
+          "authorship": "AstroIllustrator (original minimal educational conventions)",
+          "justification": "Compatibility reference to the frozen v1 guide; not IAU boundaries.",
+          "licence": "Not specified in legacy dataset; this reference grants no additional rights."
+        }
+      ],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [
+          "SingleConstellation",
+          "MultipleConstellations",
+          "HorizonView"
+        ],
+        "projections": [
+          "Gnomonic",
+          "AltitudeAzimuth"
+        ]
+      }
+    },
+    {
+      "code": "LYR",
+      "iau": "Lyr",
+      "latin": "Lyra",
+      "termId": "LYR",
+      "principalStars": [],
+      "lineSets": [
+        {
+          "id": "LYR-legacy-v1",
+          "version": "1",
+          "kind": "educational-pattern",
+          "datasetRef": "scene-definitions-v1.json#LYR",
+          "authorship": "AstroIllustrator (original minimal educational conventions)",
+          "justification": "Compatibility reference to the frozen v1 guide; not IAU boundaries.",
+          "licence": "Not specified in legacy dataset; this reference grants no additional rights."
+        }
+      ],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [
+          "SingleConstellation",
+          "MultipleConstellations",
+          "HorizonView"
+        ],
+        "projections": [
+          "Gnomonic",
+          "AltitudeAzimuth"
+        ]
+      }
+    },
+    {
+      "code": "CYG",
+      "iau": "Cyg",
+      "latin": "Cygnus",
+      "termId": "CYG",
+      "principalStars": [],
+      "lineSets": [
+        {
+          "id": "CYG-legacy-v1",
+          "version": "1",
+          "kind": "educational-pattern",
+          "datasetRef": "scene-definitions-v1.json#CYG",
+          "authorship": "AstroIllustrator (original minimal educational conventions)",
+          "justification": "Compatibility reference to the frozen v1 guide; not IAU boundaries.",
+          "licence": "Not specified in legacy dataset; this reference grants no additional rights."
+        }
+      ],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [
+          "SingleConstellation",
+          "MultipleConstellations",
+          "HorizonView"
+        ],
+        "projections": [
+          "Gnomonic",
+          "AltitudeAzimuth"
+        ]
+      }
+    },
+    {
+      "code": "AQL",
+      "iau": "Aql",
+      "latin": "Aquila",
+      "termId": "AQL",
+      "principalStars": [],
+      "lineSets": [
+        {
+          "id": "AQL-legacy-v1",
+          "version": "1",
+          "kind": "educational-pattern",
+          "datasetRef": "scene-definitions-v1.json#AQL",
+          "authorship": "AstroIllustrator (original minimal educational conventions)",
+          "justification": "Compatibility reference to the frozen v1 guide; not IAU boundaries.",
+          "licence": "Not specified in legacy dataset; this reference grants no additional rights."
+        }
+      ],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [
+          "SingleConstellation",
+          "MultipleConstellations",
+          "HorizonView"
+        ],
+        "projections": [
+          "Gnomonic",
+          "AltitudeAzimuth"
+        ]
+      }
+    },
+    {
+      "code": "AND",
+      "iau": "And",
+      "latin": "Andromeda",
+      "termId": "AND",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "ANT",
+      "iau": "Ant",
+      "latin": "Antlia",
+      "termId": "ANT",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "APS",
+      "iau": "Aps",
+      "latin": "Apus",
+      "termId": "APS",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "AQR",
+      "iau": "Aqr",
+      "latin": "Aquarius",
+      "termId": "AQR",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "ARA",
+      "iau": "Ara",
+      "latin": "Ara",
+      "termId": "ARA",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "ARI",
+      "iau": "Ari",
+      "latin": "Aries",
+      "termId": "ARI",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "AUR",
+      "iau": "Aur",
+      "latin": "Auriga",
+      "termId": "AUR",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "BOO",
+      "iau": "Boo",
+      "latin": "Boötes",
+      "termId": "BOO",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CAE",
+      "iau": "Cae",
+      "latin": "Caelum",
+      "termId": "CAE",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CAM",
+      "iau": "Cam",
+      "latin": "Camelopardalis",
+      "termId": "CAM",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CAP",
+      "iau": "Cap",
+      "latin": "Capricornus",
+      "termId": "CAP",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CAR",
+      "iau": "Car",
+      "latin": "Carina",
+      "termId": "CAR",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CAS",
+      "iau": "Cas",
+      "latin": "Cassiopeia",
+      "termId": "CAS",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CEN",
+      "iau": "Cen",
+      "latin": "Centaurus",
+      "termId": "CEN",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CEP",
+      "iau": "Cep",
+      "latin": "Cepheus",
+      "termId": "CEP",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CET",
+      "iau": "Cet",
+      "latin": "Cetus",
+      "termId": "CET",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CHA",
+      "iau": "Cha",
+      "latin": "Chamaeleon",
+      "termId": "CHA",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CIR",
+      "iau": "Cir",
+      "latin": "Circinus",
+      "termId": "CIR",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CMA",
+      "iau": "CMa",
+      "latin": "Canis Major",
+      "termId": "CMA",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CMI",
+      "iau": "CMi",
+      "latin": "Canis Minor",
+      "termId": "CMI",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CNC",
+      "iau": "Cnc",
+      "latin": "Cancer",
+      "termId": "CNC",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "COL",
+      "iau": "Col",
+      "latin": "Columba",
+      "termId": "COL",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "COM",
+      "iau": "Com",
+      "latin": "Coma Berenices",
+      "termId": "COM",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CRA",
+      "iau": "CrA",
+      "latin": "Corona Australis",
+      "termId": "CRA",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CRB",
+      "iau": "CrB",
+      "latin": "Corona Borealis",
+      "termId": "CRB",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CRT",
+      "iau": "Crt",
+      "latin": "Crater",
+      "termId": "CRT",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CRU",
+      "iau": "Cru",
+      "latin": "Crux",
+      "termId": "CRU",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CRV",
+      "iau": "Crv",
+      "latin": "Corvus",
+      "termId": "CRV",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "CVN",
+      "iau": "CVn",
+      "latin": "Canes Venatici",
+      "termId": "CVN",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "DEL",
+      "iau": "Del",
+      "latin": "Delphinus",
+      "termId": "DEL",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "DOR",
+      "iau": "Dor",
+      "latin": "Dorado",
+      "termId": "DOR",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "DRA",
+      "iau": "Dra",
+      "latin": "Draco",
+      "termId": "DRA",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "EQU",
+      "iau": "Equ",
+      "latin": "Equuleus",
+      "termId": "EQU",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "ERI",
+      "iau": "Eri",
+      "latin": "Eridanus",
+      "termId": "ERI",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "FOR",
+      "iau": "For",
+      "latin": "Fornax",
+      "termId": "FOR",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "GEM",
+      "iau": "Gem",
+      "latin": "Gemini",
+      "termId": "GEM",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "GRU",
+      "iau": "Gru",
+      "latin": "Grus",
+      "termId": "GRU",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "HER",
+      "iau": "Her",
+      "latin": "Hercules",
+      "termId": "HER",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "HOR",
+      "iau": "Hor",
+      "latin": "Horologium",
+      "termId": "HOR",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "HYA",
+      "iau": "Hya",
+      "latin": "Hydra",
+      "termId": "HYA",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "HYI",
+      "iau": "Hyi",
+      "latin": "Hydrus",
+      "termId": "HYI",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "IND",
+      "iau": "Ind",
+      "latin": "Indus",
+      "termId": "IND",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "LAC",
+      "iau": "Lac",
+      "latin": "Lacerta",
+      "termId": "LAC",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "LEO",
+      "iau": "Leo",
+      "latin": "Leo",
+      "termId": "LEO",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "LEP",
+      "iau": "Lep",
+      "latin": "Lepus",
+      "termId": "LEP",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "LIB",
+      "iau": "Lib",
+      "latin": "Libra",
+      "termId": "LIB",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "LMI",
+      "iau": "LMi",
+      "latin": "Leo Minor",
+      "termId": "LMI",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "LUP",
+      "iau": "Lup",
+      "latin": "Lupus",
+      "termId": "LUP",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "LYN",
+      "iau": "Lyn",
+      "latin": "Lynx",
+      "termId": "LYN",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "MEN",
+      "iau": "Men",
+      "latin": "Mensa",
+      "termId": "MEN",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "MIC",
+      "iau": "Mic",
+      "latin": "Microscopium",
+      "termId": "MIC",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "MON",
+      "iau": "Mon",
+      "latin": "Monoceros",
+      "termId": "MON",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "MUS",
+      "iau": "Mus",
+      "latin": "Musca",
+      "termId": "MUS",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "NOR",
+      "iau": "Nor",
+      "latin": "Norma",
+      "termId": "NOR",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "OCT",
+      "iau": "Oct",
+      "latin": "Octans",
+      "termId": "OCT",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "OPH",
+      "iau": "Oph",
+      "latin": "Ophiuchus",
+      "termId": "OPH",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "PAV",
+      "iau": "Pav",
+      "latin": "Pavo",
+      "termId": "PAV",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "PEG",
+      "iau": "Peg",
+      "latin": "Pegasus",
+      "termId": "PEG",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "PER",
+      "iau": "Per",
+      "latin": "Perseus",
+      "termId": "PER",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "PHE",
+      "iau": "Phe",
+      "latin": "Phoenix",
+      "termId": "PHE",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "PIC",
+      "iau": "Pic",
+      "latin": "Pictor",
+      "termId": "PIC",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "PSA",
+      "iau": "PsA",
+      "latin": "Piscis Austrinus",
+      "termId": "PSA",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "PSC",
+      "iau": "Psc",
+      "latin": "Pisces",
+      "termId": "PSC",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "PUP",
+      "iau": "Pup",
+      "latin": "Puppis",
+      "termId": "PUP",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "PYX",
+      "iau": "Pyx",
+      "latin": "Pyxis",
+      "termId": "PYX",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "RET",
+      "iau": "Ret",
+      "latin": "Reticulum",
+      "termId": "RET",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "SCL",
+      "iau": "Scl",
+      "latin": "Sculptor",
+      "termId": "SCL",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "SCO",
+      "iau": "Sco",
+      "latin": "Scorpius",
+      "termId": "SCO",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "SCT",
+      "iau": "Sct",
+      "latin": "Scutum",
+      "termId": "SCT",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "SER",
+      "iau": "Ser",
+      "latin": "Serpens",
+      "termId": "SER",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "SEX",
+      "iau": "Sex",
+      "latin": "Sextans",
+      "termId": "SEX",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "SGE",
+      "iau": "Sge",
+      "latin": "Sagitta",
+      "termId": "SGE",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "SGR",
+      "iau": "Sgr",
+      "latin": "Sagittarius",
+      "termId": "SGR",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "TAU",
+      "iau": "Tau",
+      "latin": "Taurus",
+      "termId": "TAU",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "TEL",
+      "iau": "Tel",
+      "latin": "Telescopium",
+      "termId": "TEL",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "TRA",
+      "iau": "TrA",
+      "latin": "Triangulum Australe",
+      "termId": "TRA",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "TRI",
+      "iau": "Tri",
+      "latin": "Triangulum",
+      "termId": "TRI",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "TUC",
+      "iau": "Tuc",
+      "latin": "Tucana",
+      "termId": "TUC",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "UMA",
+      "iau": "UMa",
+      "latin": "Ursa Major",
+      "termId": "UMA",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "VEL",
+      "iau": "Vel",
+      "latin": "Vela",
+      "termId": "VEL",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "VIR",
+      "iau": "Vir",
+      "latin": "Virgo",
+      "termId": "VIR",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "VOL",
+      "iau": "Vol",
+      "latin": "Volans",
+      "termId": "VOL",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    },
+    {
+      "code": "VUL",
+      "iau": "Vul",
+      "latin": "Vulpecula",
+      "termId": "VUL",
+      "principalStars": [],
+      "lineSets": [],
+      "boundary": {
+        "available": false,
+        "datasetRef": null
+      },
+      "capabilities": {
+        "scenes": [],
+        "projections": []
+      }
+    }
+  ],
+  "asterisms": [
+    {
+      "code": "SummerTriangle",
+      "termId": "SUMMER_TRIANGLE",
+      "parentConstellations": [
+        "LYR",
+        "CYG",
+        "AQL"
+      ],
+      "datasetRef": "scene-definitions-v1.json#SummerTriangle",
+      "authorship": "AstroIllustrator (original minimal educational conventions)",
+      "justification": "Compatibility reference to the frozen v1 guide; not IAU boundaries.",
+      "licence": "Not specified in legacy dataset; this reference grants no additional rights.",
+      "capabilities": {
+        "scenes": [
+          "Asterism"
+        ],
+        "projections": [
+          "Gnomonic"
+        ]
+      }
+    }
+  ],
+  "provenance": {
+    "identities": "terminology-v1.json",
+    "catalogue": "bright-hyg-v41.json",
+    "legacyDefinitions": "scene-definitions-v1.json"
+  }
+}

@@ -41,7 +41,9 @@ public static class ChartProposalValidation
         if (p.Language is not (null or "en" or "sq")) Invalid("language");
         if (p.Preset is not (null or "DarkAtlas" or "PrintMonochrome")) Invalid("preset");
         if (p.MagnitudeLimit is { } magnitude && (!double.IsFinite(magnitude) || magnitude is < 2 or > 6.5)) Invalid("magnitudeLimit");
-        if (p.ConstellationCodes is { } codes && (codes.Count > 5 || codes.Any(c => !IllustrationValidator.ConstellationCodes.Contains(c)) || codes.Distinct().Count() != codes.Count)) Invalid("constellationCodes");
+        var allowed = p.Scene is "SingleConstellation" or "MultipleConstellations" or "HorizonView"
+            ? ConstellationRegistry.ConstellationCodesForScene(p.Scene) : ConstellationRegistry.RenderingCodes;
+        if (p.ConstellationCodes is { } codes && (codes.Count > 5 || codes.Any(c => !allowed.Contains(c)) || codes.Distinct().Count() != codes.Count)) Invalid("constellationCodes");
         if (p.Scene is "SingleConstellation" or "MultipleConstellations")
         {
             if (p.ConstellationCodes is not { Count: > 0 }) required.Add("constellationCodes");

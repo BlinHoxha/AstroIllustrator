@@ -2,7 +2,7 @@ namespace AstroIllustrator.Core;
 
 public static class IllustrationValidator
 {
-    public static readonly IReadOnlyList<string> ConstellationCodes = ["ORI", "UMI", "LYR", "CYG", "AQL"];
+    public static readonly IReadOnlyList<string> ConstellationCodes = ConstellationRegistry.RenderingCodes;
     public static readonly IReadOnlyList<string> DiagramTypes = ["StarAltitude", "PolarisLatitude", "AltitudeAzimuth", "AngularSeparation"];
 
     public static IReadOnlyList<ValidationIssue> Validate(IllustrationRequest request)
@@ -19,13 +19,15 @@ public static class IllustrationValidator
                 Error("skyChart", "Use either constellationCode or constellationCodes.");
             if (chart.SceneType is not ("SingleConstellation" or "MultipleConstellations" or "Asterism" or "HorizonView"))
                 Error("skyChart.sceneType", "Unsupported sky scene.");
-            if (codes.Length is < 1 or > 5 || codes.Any(c => !ConstellationCodes.Contains(c)) || codes.Distinct().Count() != codes.Length)
+            var allowed = chart.SceneType is "SingleConstellation" or "MultipleConstellations" or "HorizonView"
+                ? ConstellationRegistry.ConstellationCodesForScene(chart.SceneType) : ConstellationCodes;
+            if (codes.Length is < 1 or > 5 || codes.Any(c => !allowed.Contains(c)) || codes.Distinct().Count() != codes.Length)
                 Error("skyChart.constellationCodes", "Choose one to five distinct supported constellation codes.");
             if (chart.SceneType == "SingleConstellation" && codes.Length != 1)
                 Error("skyChart.constellationCodes", "SingleConstellation requires one code.");
             if (chart.SceneType == "MultipleConstellations" && codes.Length < 2)
                 Error("skyChart.constellationCodes", "MultipleConstellations requires at least two codes.");
-            if (chart.AsterismCode is not null && chart.AsterismCode != "SummerTriangle")
+            if (chart.AsterismCode is not null && !ConstellationRegistry.AsterismCodesForScene("Asterism").Contains(chart.AsterismCode))
                 Error("skyChart.asterismCode", "Only SummerTriangle is supported.");
             if (chart.SceneType == "Asterism" && chart.AsterismCode is null)
                 Error("skyChart.asterismCode", "Select an asterism.");

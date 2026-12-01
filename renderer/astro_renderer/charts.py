@@ -7,6 +7,7 @@ from astropy.wcs import WCS
 
 from .astronomy import observer_positions
 from .contracts import ScientificError, selected_codes
+from .registry import get_registry
 from .localization import labels, catalogue, entity_name, star_label, angle, decimal, coordinate_note, time_note, attribution
 
 AUTOMATIC_LABEL_MAGNITUDE = 1.5
@@ -29,7 +30,8 @@ def project(stars, center=(83.8, -1.2)):
 
 def chart_scene(request, catalog, definitions):
     chart = request["skyChart"]
-    asterism = definitions["asterisms"][0] if chart.get("asterismCode") == "SummerTriangle" else None
+    registry = get_registry()
+    asterism = registry.resolve("asterism", chart["asterismCode"]) if chart.get("asterismCode") else None
     codes = asterism["constellationCodes"] if chart["sceneType"] == "Asterism" else selected_codes(chart)
     horizon = chart["sceneType"] == "HorizonView"
     all_sky = horizon and chart.get("constellationCode") is None and chart.get("constellationCodes") is None
@@ -38,7 +40,8 @@ def chart_scene(request, catalog, definitions):
     if not stars:
         raise ScientificError("No catalog stars satisfy the request")
     ids = {s["hip"] for s in catalog["stars"]}
-    edges = [edge for c in definitions["constellations"] if all_sky or c["code"] in codes for edge in c["edges"]]
+    edges = [edge for c in registry.definitions("constellation")
+             if (c["code"] in registry.codes("HorizonView") if all_sky else c["code"] in codes) for edge in c["edges"]]
     asterism_edges = asterism["edges"] if asterism else []
     if any(a not in ids or b not in ids for a, b in edges + asterism_edges):
         raise ScientificError("Line definition references an unavailable catalog identity")
@@ -75,7 +78,7 @@ def chart_scene(request, catalog, definitions):
         padding = max(float(np.max(high-low))*0.12,1)
         bounds = [float(low[0]-padding),float(high[0]+padding),float(low[1]-padding),float(high[1]+padding)]
         projection = dict(name="FITS TAN", centerRaDeg=center[0],centerDecDeg=center[1],east="left",north="up")
-        title = "Summer Triangle" if chart["sceneType"] == "Asterism" else " + ".join(codes)
+        title = asterism["name"] if chart["sceneType"] == "Asterism" else " + ".join(codes)
         science["warnings"].append("Static J2000 catalog positions; not an observer-specific current sky.")
     visible_ids = {p["hip"] for p in points}
     geometry = dict(sceneType=chart["sceneType"], projection=projection, bounds=bounds,
@@ -103,10 +106,15 @@ def draw_chart(geometry, science, request, palette):
     ax.set(xlim=(x0, x1), ylim=(y0, y1), aspect="equal")
     if points:
         values = list(points.values())
+        registry = get_registry()
+        required_label_hips = set(REQUIRED_LABEL_HIPS)
+        for kind, code in registry.used(request):
+            required_label_hips.update(registry.entry(kind, code).get("principalStars", []) if kind == "constellation"
+                                       else registry.resolve(kind, code)["starHipIds"])
         ax.scatter([p["x"] for p in values], [p["y"] for p in values],
                    s=[glyph_size(p["magnitude"]) for p in values], c=palette["foreground"], linewidths=0, zorder=2)
         catalogued_stars = {entry["hip"] for entry in terms["stars"]}
-        labelled = [p for p in values if p["hip"] in REQUIRED_LABEL_HIPS or
+        labelled = [p for p in values if p["hip"] in required_label_hips or
                     (p["hip"] in catalogued_stars and p["magnitude"] <= AUTOMATIC_LABEL_MAGNITUDE)]
         # Larger glyphs get first placement; test candidate extents in display coordinates.
         labelled.sort(key=lambda p: (p["magnitude"], p["hip"]))
@@ -233,7 +241,8 @@ def draw_chart(geometry, science, request, palette):
     else:
         ax.axis("off")
         if geometry["sceneType"] == "Asterism":
-            entry = next(e for e in terms["asterisms"] if e["id"] == "SUMMER_TRIANGLE")
+            term_id = get_registry().entry("asterism", chart["asterismCode"])["termId"]
+            entry = next(e for e in terms["asterisms"] if e["id"] == term_id)
             title = entity_name(entry, language)
         else:
             names = {e["appCode"]: e for e in terms["constellations"]}

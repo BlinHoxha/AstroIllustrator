@@ -11,15 +11,15 @@ from astropy.time import Time
 from astropy.utils import iers
 
 from . import __version__
-from .contracts import CONSTELLATIONS
+from .registry import get_registry
 from . import astronomy  # Apply the exact runtime IERS configuration; never download data.
 
 
 def capabilities():
     catalogs = Path(__file__).resolve().parents[1] / "catalogs"
     stars = json.loads((catalogs / "bright-hyg-v41.json").read_bytes())
-    definitions = json.loads((catalogs / "scene-definitions-v1.json").read_bytes())
-    if not stars["stars"] or set(c["code"] for c in definitions["constellations"]) != CONSTELLATIONS:
+    registry = get_registry()
+    if not stars["stars"]:
         raise ValueError("Catalog definitions are incomplete")
     table = iers.earth_orientation_table.get()
     # Conservative half-open interval: no promise of support at/beyond the final row.
@@ -31,8 +31,8 @@ def capabilities():
         raise ValueError("No supported Earth-orientation interval")
     return dict(schemaVersion="2.1", rendererVersion=__version__,
         sceneTypes=["SingleConstellation", "MultipleConstellations", "Asterism", "HorizonView"],
-        constellationCodes=[c["code"] for c in definitions["constellations"]],
-        asterismCodes=[c["code"] for c in definitions["asterisms"]],
+        constellationCodes=[c["code"] for c in registry.definitions("constellation")],
+        asterismCodes=registry.codes("Asterism", "asterism"),
         diagramTemplates=[dict(code="StarAltitude", modes=["Schematic", "Computed"]),
             dict(code="PolarisLatitude", modes=["Schematic", "Computed"]),
             dict(code="AltitudeAzimuth", modes=["Schematic"]),
