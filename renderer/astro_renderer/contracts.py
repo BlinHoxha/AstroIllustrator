@@ -75,6 +75,9 @@ def validate(request):
     chart, diagram = request.get("skyChart"), request.get("scientificDiagram")
     if request.get("illustrationType") == "SkyChart":
         require(chart is not None and diagram is None, "Supply exactly one matching payload")
+        if isinstance(chart, dict) and chart.get("sceneType") in {"SkyView", "FullSky", "PolarSky"}:
+            validate_sky_view(chart)
+            return
         fields(chart, "sceneType constellationCode constellationCodes asterismCode projection magnitudeLimit observer timeUtc timeReference azimuthCenterDegrees fieldOfViewDegrees")
         require(not (chart.get("constellationCode") is not None and chart.get("constellationCodes") is not None), "Conflicting constellation selectors")
         codes = selected_codes(chart)
@@ -126,3 +129,37 @@ def validate(request):
                     require(p.get("azimuthDegrees") is None, "This template does not use azimuth")
     else:
         raise ScientificError("Unsupported illustration type")
+
+
+def validate_sky_view(chart):
+    """Additive CLI contract; the established scene contracts stay unchanged."""
+    scene = chart["sceneType"]
+    common = "sceneType projection magnitudeLimit overlays constellationLabels"
+    observing = " observer timeUtc timeReference"
+    extra = {"SkyView": " centerAzimuthDegrees centerAltitudeDegrees horizontalFieldOfViewDegrees page",
+             "FullSky": "", "PolarSky": " pole maxPolarDistanceDegrees belowHorizon"}[scene]
+    fields(chart, common + observing + extra)
+    require(chart.get("projection") == ("AzimuthalEquidistant" if scene == "PolarSky" else "Stereographic"),
+            "Invalid projection for sky scene")
+    require(finite(chart.get("magnitudeLimit"), 2, 6.5), "Magnitude limit must be between 2 and 6.5")
+    if scene != "PolarSky" or any(chart.get(k) is not None for k in ("observer", "timeUtc", "timeReference")):
+        observer(chart.get("observer"))
+        resolve_time(chart)
+    if scene == "SkyView":
+        require(finite(chart.get("centerAzimuthDegrees", 180), 0, 360) and chart.get("centerAzimuthDegrees",180) < 360,
+                "Centre azimuth must be in [0,360)")
+        require(finite(chart.get("centerAltitudeDegrees", 30), 0, 90), "Invalid centre altitude")
+        require(finite(chart.get("horizontalFieldOfViewDegrees", 120), 20, 180), "Invalid horizontal field of view")
+        require(chart.get("page", "Portrait") in ("Portrait", "Landscape"), "Invalid sky page")
+    if scene == "PolarSky":
+        require(chart.get("pole") in ("North", "South"), "Select North or South pole")
+        require(finite(chart.get("maxPolarDistanceDegrees", 90), 10, 120), "Invalid polar distance")
+        require(chart.get("belowHorizon", "Distinguish") in ("Distinguish", "Hide"), "Invalid below-horizon style")
+    require(chart.get("constellationLabels", "all") in ("all", "withLines", "none"), "Invalid constellation labels")
+    if "overlays" in chart:
+        overlays = chart["overlays"]
+        allowed = {"horizon", "cardinals", "zenith", "altAzGrid", "equatorialGrid", "ecliptic"}
+        require(isinstance(overlays, list) and all(isinstance(v,str) and v in allowed for v in overlays)
+                and len(set(overlays)) == len(overlays), "Invalid or duplicate overlays")
+        require(chart.get("observer") is not None or not set(overlays) & {"horizon","cardinals","zenith","altAzGrid"},
+                "Reference charts cannot use horizon overlays")

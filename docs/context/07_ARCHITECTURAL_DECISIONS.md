@@ -1,5 +1,33 @@
 # Architectural decisions, trade-offs and open choices
 
+Decision, **3 December 2026** (AST-SKY-001 REWORK 2, uncommitted Mode B):
+the owner permits short leader lines when a star name has no adjacent position.
+Keep adjacent-first placement, own-glyph exclusion, full glyph/label/line/margin
+clearance and the existing plain foreground 0.8 pt leader style. A straight
+connector runs from the label box to an exposed point on its own glyph edge,
+with its whole stroke clear of other glyphs and labels. Its endpoint identifies
+its own star; nearest-glyph proximity is required only without a leader. Search
+nearby boxes on a deterministic two-pixel lattice, bounded to 40 pt connectors;
+prioritize longer names, then magnitude/HIP, so long names retain free space.
+Reserve connectors against subsequent labels. Per-star manifest fields record
+leader endpoints in plot/display units and length, or omission reasons with
+counts and obstacle examples. The constellation 3% rule is unchanged. R1/R3
+decisions and tests remain. Runtime optimizations preserve the domain rules and
+36 bisections while batching calculations; existing scenes remain byte-identical
+under the 58+20 harness. See the latest status/handoff for measured evidence.
+
+REWORK 1, **2 December 2026** (AST-SKY-001, partial, blocked): PolarSky is an
+inside-sphere view: increasing RA is clockwise at North and counterclockwise at
+South; observed westward hour angle reverses the RA sign. Projection and inverse
+use the same sign. Caption/method strings resolve through localization without
+changing machine identifiers or terminology data. Star candidates are adjacent
+to their glyph rather than limited by the constellation-centre 3% offset rule.
+No relaxation of all-glyph clearance or nearest-glyph requirements is authorized.
+The mandatory FullSky labels conflict with those constraints in the current
+horizontal 7 pt style: independent interval-search evidence is in task scratch.
+Any omission exception or layout/style change needs an owner decision; neither
+has been adopted. The implementation remains incomplete and uncommitted.
+
 Decision, **1 December 2026** (AST-ATLAS-REG-001, R2, uncommitted Mode B):
 `constellations-v1.json` owns identities and capabilities for all 88 constellations.
 Recognition does not imply line definitions, rendering or boundaries. A scene is
@@ -205,3 +233,39 @@ than becoming part of the field label.
 Record a changed decision with its concrete trigger, chosen behavior, alternatives and
 compatibility/testing impact. Update the implementation matrix and handoff. A roadmap item's
 appearance here does not change its status from proposed to implemented or supply user approval.
+Decision, **2 December 2026** (AST-SKY-001, R2, uncommitted Mode B): new
+SkyView/FullSky/PolarSky requests are CLI-only additions to Python schema 2.1.
+The capability process, registry, .NET/API/OpenAPI and frontend retain their
+existing contracts. The new scene branch precedes legacy construction/drawing;
+legacy outputs must pass the byte-for-byte 58 + 20 comparison. No new dependency
+or catalogue/terminology data is introduced.
+
+SkyView uses observer-centred stereographic radius 2 tan(theta/2); hFOV measures
+the great circle perpendicular to the centre vertical and vFOV derives from the
+physical plot aspect. Its one landscape variant is 247 × 170 mm, passed by drawing
+without entry-point changes. FullSky uses the same projection at the zenith with
+north up/east left, radius-2 horizon and a square portrait plot. PolarSky uses
+azimuthal equidistant radius theta, North/South pole and a 10–120 degree domain.
+Reference mode uses ICRS J2000 and RA-hour labels. Observer mode recovers hour angle
+and declination of date from unchanged observed AltAz using latitude; local meridian
+is vertical. Horizon and theta = |latitude| identify never-setting/never-rising
+regions. Distinguish shades below-horizon ground with hollow stars/dashed lines;
+Hide excludes those stars and line portions. Neither claims visual observability.
+
+One astronomy helper transforms declared TETE/true ecliptic of date, or reference
+ICRS/mean ecliptic J2000, with the established offline UTC/UT1/IERS/WGS84/airless
+configuration. Catalogue star functions remain unchanged. Lines use ≤ 0.5 degree
+great-circle samples, bisected at domain and visibility transitions, without
+joining across rejected intervals. The manifest keeps samples and reason counts
+to make those decisions reviewable.
+
+Constellation centres are normalized visible-member vector sums; centres outside
+the domain are omitted before any displacement. Extent tests reject glyph/name/
+margin collisions, with candidate offsets limited to 3% of plot width. Layout is
+finalized on the actual page before geometry hashing and reused for export.
+The measurement pass omits curve/glyph artwork; export draws that artwork once.
+New labels record text, language, editorial nameStatus and placement/omission.
+Approved Albanian terms retain the existing resolver; other chart terms fall back
+to English and constellation names to international names pending AST-DATA-002.
+Scientific/visual acceptance and independent R2 review remain separate from these
+implemented decisions. .NET not run: reviewer.

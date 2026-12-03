@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "2.1",
+  "illustrationType": "SkyChart",
+  "language": "sq",
+  "preset": "PrintMonochrome",
+  "skyChart": {
+    "sceneType": "PolarSky",
+    "projection": "AzimuthalEquidistant",
+    "magnitudeLimit": 5,
+    "observer": {
+      "latitude": -33.87,
+      "longitude": 151.21,
+      "elevationMeters": 0,
+      "timeZoneId": "Australia/Sydney"
+    },
+    "timeUtc": "2027-01-15T21:00:00Z",
+    "pole": "South",
+    "maxPolarDistanceDegrees": 90,
+    "belowHorizon": "Distinguish"
+  }
+}

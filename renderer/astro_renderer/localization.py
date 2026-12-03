@@ -22,7 +22,12 @@ EN = dict(horizon="Horizon", altitude="Altitude", azimuth="Azimuth", zenith="Zen
     apparentMagnitude="Apparent magnitude", limitingMagnitude="Limiting magnitude",
     dataSource="Data source:", method="Method:", epochJ2000="Epoch J2000",
     earthOrientationData="Earth orientation data (IERS)",
-    iersPredictions="Includes predicted IERS values", northCompass="N", eastCompass="E")
+    iersPredictions="Includes predicted IERS values", northCompass="N", eastCompass="E",
+    skyView="Sky view", fullSky="Full sky", polarSky="Polar sky",
+    northPole="North celestial pole", southPole="South celestial pole",
+    stereographicProjection="Stereographic projection", observerView="Observer view",
+    referenceChart="Reference chart", azimuthalEquidistantProjection="Azimuthal equidistant projection",
+    solarSystemNotice="Sun, Moon and planets not shown")
 
 MONTHS = {
     "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],

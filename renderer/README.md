@@ -164,3 +164,90 @@ pairs after warm-up. Evidence and raw timings: `.tools/ast-pub-001/` at reposito
 root. The optional full_cli.py expansion was not run and is not used as evidence.
 Work is uncommitted in Mode B; independent review and reviewer .NET checks are
 pending. These are verification facts, with no acceptance or rights-clearance decision.
+# Observer sky charts (CLI only, AST-SKY-001)
+
+`SkyView`, `FullSky` and `PolarSky` are additive Python CLI scenes in schema 2.1.
+The .NET/API, frontend and capabilities output retain their existing scene lists.
+Run from `renderer/`, supplying one of the requests in `examples/sky-views/` on
+stdin to `python -m astro_renderer --output-dir <folder> --formats svg,png,pdf`.
+
+All three accept `magnitudeLimit` (2–6.5), `constellationLabels` (`all`, default;
+`withLines`; `none`) and `overlays` (a list replacing the defaults). They use every
+catalogue star satisfying the magnitude and geometric domain, and only existing
+registry constellation lines. No new catalogue, line pattern or terminology data
+is supplied. Sun, Moon and planets are not shown.
+
+| Scene | Projection and parameters | Domain and orientation |
+| --- | --- | --- |
+| `SkyView` | `Stereographic`; `centerAzimuthDegrees` [0,360), default 180; `centerAltitudeDegrees` [0,90], default 30; `horizontalFieldOfViewDegrees` [20,180], default 120; `page` `Portrait` (170 × 247 mm, default) or `Landscape` (247 × 170 mm) | Plot rectangle and altitude ≥ 0; neutral ground below the geometric horizon; vertical up at the centre |
+| `FullSky` | `Stereographic`, zenith-centred, portrait with square plot | Altitude ≥ 0; horizon circle radius 2; north up, east left |
+| `PolarSky` | `AzimuthalEquidistant`; required `pole` `North` or `South`; `maxPolarDistanceDegrees` [10,120], default 90 | Polar-distance circle; portrait square plot; see the two modes below |
+
+Stereographic radius is `2 tan(theta/2)`, with unit scale at the centre. SkyView
+vFOV is `4 atan(tan(hFOV/4) H/W)` using its actual plot dimensions; hFOV is the
+great-circle width through the centre perpendicular to the local vertical circle.
+Polar radius is theta in radians (90° − declination for North, 90° + declination
+for South). These are projection-plane units, before scaling to millimetres.
+
+SkyView and FullSky require the existing WGS84 `observer` and exactly one
+`timeUtc` or `timeReference`. PolarSky with neither uses **Reference** mode:
+ICRS J2000 catalogue positions, RA-hour labels (0h up; RA increases clockwise
+at North and counterclockwise at South, as seen from inside the sphere), no
+horizon, and every star in the polar domain. Supplying
+observer and time selects **ObserverAware** mode: the unchanged airless observed
+pipeline supplies positions of date; hour angle and declination are recovered
+from AltAz and latitude; H=0 is up on the local vertical meridian. The geometric
+horizon's north point is below the north pole with east on its right; the south
+point is below the south pole with east on its left (for the example observers).
+The geometric
+horizon and circumpolar limit theta = |latitude| distinguish never-setting or
+never-rising regions. `belowHorizon` defaults to `Distinguish` (neutral shade,
+hollow stars and dashed lines); `Hide` omits below-horizon stars and segments.
+No terrain, refraction, extinction or guaranteed naked-eye visibility is modeled.
+Dates outside the bundled IERS coverage retain the existing scientific error.
+
+Default observer overlays are `horizon`, `cardinals`, `zenith`; PolarSky also
+defaults to `equatorialGrid`. Reference defaults only to `equatorialGrid` and
+rejects horizon-dependent overlays. `altAzGrid`, `equatorialGrid` and `ecliptic`
+are available explicitly; `overlays: []` disables optional overlays. Observer
+celestial overlays use TETE (true equator/equinox of date) and the geocentric true
+ecliptic of date through the same WGS84/UTC/IERS/airless configuration as stars.
+Reference overlays use ICRS and the mean ecliptic of J2000. Cardinal anchors are
+azimuths 0/90/180/270°, with V/L/J/P in Albanian and N/E/S/W in English.
+Lines sample great-circle arcs at ≤ 0.5° and split on domain/horizon boundaries.
+
+Constellation labels average the unit vectors of at least two in-domain visible
+member stars. The normalized centre must itself lie in the domain; it is never
+moved into the chart. Placement tests that centre, then offsets of at most 3% of
+plot width against glyphs, star labels, other labels and the plot margin. Crowded
+labels are omitted with a reason. Constellation names use approved Albanian
+display names or the existing international fallback; new chart terms remain
+English until separately approved terminology is available. Star label identity
+and existing approved figure terms use their established resolvers.
+
+Star names use the existing selection rule: a visible required HIP, or a
+terminology-catalogued star of magnitude ≤1.5. Longer names reserve space first,
+with brightness and HIP breaking ties. Placement first tries boxes just outside
+the star's glyph, excluding its own reservation and requiring that glyph to be
+nearest. If these fail, a nearby free box receives a straight foreground 0.8 pt
+leader, at most 40 pt long. Its start lies on the label box and its end on its
+own glyph edge; its full stroke clears every other glyph and label. Later labels
+also avoid existing leaders. Every box clears glyphs, labels, markers, drawn
+lines and the plot margin. Star labels record `leader: null` or endpoint
+coordinates (plot units and display pixels) and length in points; omissions
+record `noAdjacentOrLeaderPosition` and the obstacles in rejected trials.
+The 3% offset rule applies only to constellation names. Readable projection/mode
+captions use English localization fallback; manifest identifiers stay unchanged.
+
+New-scene manifests include projection/centre/k, hFOV/vFOV and inverse-projected
+frame corners/edge midpoints, page/plot dimensions, domain/mode,
+per-star visibility, of-date polar coordinates, circumpolar classification,
+sampled/clipped polylines, exclusion/clipping counts, enabled overlays and label
+decisions (text, language, nameStatus, centre, extent/offset or omission reason).
+Placement is finalized before geometry hashing. Existing-scene manifests and
+artifacts retain their previous bytes.
+
+PolarSky records null hFOV/vFOV because its circular polar-distance cap uses
+`maxPolarDistanceDegrees`. Its bounding-square frame samples include polar
+coordinates and cap membership; observer mode also records alt/az, while reference
+mode records null alt/az because it has no observer or instant.

@@ -1,5 +1,110 @@
 # AstroIllustrator session handoff
 
+## Observer sky charts, REWORK 2 — 3 December 2026
+
+AST-SKY-001 REWORK 2 is complete locally, uncommitted in Mode B on the
+recorded task branch at 0e96820. The owner's 3 December decision permits leaders.
+R1 PolarSky handedness and R3 readable localized captions and their tests remain.
+Star labels first try adjacent glyph positions; nearby free boxes receive short
+straight 0.8 pt leaders, capped at 40 pt. Each leader starts at its label box,
+ends on its own glyph edge and clears other glyphs (including hollow strokes)
+and labels. Only labels without a leader require their own glyph to be nearest.
+Longer names reserve space first; all boxes avoid glyphs, labels, markers, lines
+and the plot margin. The 3% rule remains exclusive to constellation names.
+Manifests record leader endpoints/length or omission reasons and obstacle counts.
+Pilot Sirius and all six required FullSky names are labelled; all four examples
+test every visible eligible HIP, label clearance, leader geometry and adjacency.
+
+Verified this session: 85/85 default tests (40.337 s wall, <=60) and
+85/85 dense (64.427 s); 58 decision/SVG + 20 CLI comparisons with zero
+differences against the reverified round-1 baseline; capabilities byte-identical;
+four examples repeat SVG/PDF bytes. Dense CLI medians: HorizonView 6.085418 s,
+FullSky 9.827013 s, ratio 1.614846 <=2 (seven measured pairs after warm-up).
+Verification uses process-local `OPENBLAS_NUM_THREADS=OMP_NUM_THREADS=MKL_NUM_THREADS=1`;
+default means `ASTRO_FULL_DENSE` unset. Tests, inputs and limits are unchanged.
+No project or machine thread configuration was changed. The earlier unbounded
+thread runs and timing failure are retained; all final CLI comparisons use the
+same recorded limits for both scenes and the unchanged round-1 baseline bytes.
+Python source remained frozen through verification. Performance work groups
+candidate rows to exclude vertically disjoint glyphs, batches exact collision
+tests and the same 36 spherical boundary iterations, measures layout
+without drawing an empty canvas and skips reservations during export.
+
+Evidence: `.tools/ast-sky-001/rework-2/` (commands, summary, labels, timings,
+determinism, regression capture, capabilities and scope audit); pilot SVG/PNG/PDF
+in `rework-2/pilot/`. Earlier evidence and handoffs are preserved. No Git writes,
+network, installs, escalation or .NET command. Independent R2/reviewer .NET checks,
+planner publication/AtlasAudit round-2 copy and owner visual acceptance remain.
+
+## Observer sky charts, REWORK 1 blocked — 2 December 2026
+
+AST-SKY-001 rework is uncommitted in Mode B on the same task branch and
+0e96820 baseline. Startup matched the review checkpoint exactly (13 paths,
+binary diff 7259e3be, five untracked hashes); all 30 round-1 fixture blob IDs
+and SHA-256 values were reverified. Existing evidence remains unchanged.
+
+R1 reverses the PolarSky x sign in projection and inverse, and updates the
+orientation description. Three focused tests pass: RA handedness at both poles
+and in both modes (observer RA differences independently from SOFA hour angle),
+cardinal/zenith and Schedar/Dubhe sides, and the cyclic order of ten circumpolar
+stars against FullSky at both observers. R3 uses English localization fallback
+for projection and mode captions/methods, preserving manifest identifiers.
+
+R2 has experimental adjacent-glyph candidates, nearest-glyph checks, marker/line
+collision reservations and recorded rejection reasons. Pilot Sirius is placed.
+The required FullSky names still fail. An independent interval search using
+actual glyph ink radii (without the existing 2 px reservation), horizontal 7 pt
+text boxes and no other labels/lines/margins excludes every centre within
+±100 px for Sirius, Capella, Rigel, Betelgeuse and Aldebaran; zero unresolved
+regions. The fixed layout/style, all-glyph clearance, nearest-glyph rule and
+mandatory placement conflict. Evidence: `.tools/ast-sky-001/rework-1/`:
+`label_feasibility.py`, `label-feasibility.json`, geometry snapshots and command
+logs. No catalogue or completeness rule was relaxed. Owner decision required:
+permit collision-based omission of these names, or separately authorize a
+layout/style proposal. R2 remains incomplete; do not publish an in-review handoff.
+
+Full AC1–AC12 reruns, final default/dense timing, regression capture, capabilities,
+determinism and round-2 pilot export have not been completed after this blocker.
+.NET not run. No Git writes, network, installs or escalation. The coordination
+record holds the new checkpoint and session path; independent review and owner
+acceptance remain outstanding. The round-1 evidence below is historical.
+
+## Observer sky charts — 2 December 2026
+
+AST-SKY-001 milestones A and B are implemented locally in Mode B on
+`task/AST-SKY-001-observer-sky-charts`, baseline
+`0e96820d5c883b57af0375c3c9811f7744cbd3b4`. Git confirms AST-ATLAS-REG-001 is
+integrated in this baseline; its older blocked/uncommitted handoff below is
+historical. The coordination portfolio row also predates this baseline.
+
+The Python CLI adds stereographic SkyView/FullSky and pole-centred equidistant
+PolarSky in reference and observer modes. Landscape SkyView passes its page size
+directly from drawing; `__main__.py` is unchanged. Existing scientific transforms
+are unchanged; one helper supplies of-date/J2000 grids and ecliptic. Great-circle
+lines split at domain/horizon crossings. Manifests include frame samples,
+visibility/clipping counts, pole regions, overlays and measured label decisions.
+Label layout measures page axes and text without drawing curves or glyphs, is
+finalized before hashing, and is reused during export. New chart
+wording falls back to English; constellation names retain approved sq/international
+fallback. No catalogue, terminology, requirements, registry or capability change.
+
+Verified this session: Python default/dense suites, 58 decision/SVG + 20 CLI-set
+comparison with zero differences, byte-identical capabilities, repeated SVG/PDF
+for all four examples, scope audit and `git diff --check` (final exact results in
+the coordination Handoff and `.tools/ast-sky-001/commands.jsonl`). Dense CLI
+medians: HorizonView 5.234369 s, FullSky 8.293731 s, ratio 1.584476 (seven measured
+runs after warm-up). ERFA/SOFA configuration residual < 0.000024 arcsec at both
+observers; true-pole, Polaris and 30-second Sirius culmination checks pass.
+
+The Prishtina pilot SVG/PNG/PDF is in `.tools/ast-sky-001/pilot-improved/`.
+All evidence and TEMP/TMP stay under that task scratch directory. The baseline
+fixture copies every tracked renderer file from clean worktree bytes, with blob,
+SHA-256 and byte-length evidence. No network, installs, escalation or Git writes.
+.NET not run: reviewer. Independent R2 review, reviewer .NET checks, planner
+publication/AtlasAudit copy and owner visual acceptance remain outstanding.
+The coordination task holds the review checkpoint and Codex session path; all
+implementation and bookkeeping remain uncommitted. No commit/merge/push gate.
+
 ## Constellation registry — 1 December 2026
 
 Execution stopped at the final coordination audit: after the initial clean check

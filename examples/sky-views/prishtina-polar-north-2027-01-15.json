@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "2.1",
+  "illustrationType": "SkyChart",
+  "language": "sq",
+  "preset": "PrintMonochrome",
+  "skyChart": {
+    "sceneType": "PolarSky",
+    "projection": "AzimuthalEquidistant",
+    "magnitudeLimit": 5,
+    "observer": {
+      "latitude": 42.67272,
+      "longitude": 21.16688,
+      "elevationMeters": 597,
+      "timeZoneId": "Europe/Belgrade"
+    },
+    "timeReference": {
+      "type": "LocalClock",
+      "localDateTime": "2027-01-15T22:00:00",
+      "timeZoneId": "Europe/Belgrade",
+      "ambiguityPolicy": "Reject"
+    },
+    "pole": "North",
+    "maxPolarDistanceDegrees": 90,
+    "belowHorizon": "Distinguish"
+  }
+}

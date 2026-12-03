@@ -47,3 +47,35 @@ def observer_positions(stars, payload):
         provenance["timeZoneDataVersion"] = version("tzdata")
         provenance["timeZoneId"] = payload["timeReference"]["timeZoneId"]
     return apparent.alt.deg, apparent.az.deg, provenance
+
+
+def sky_overlay_positions(longitude, latitude, payload, frame):
+    """Grid/ecliptic samples in the declared frame, with the existing airless setup.
+
+    Of-date equatorial samples use TETE (true equator/equinox); of-date ecliptic
+    samples use GeocentricTrueEcliptic. Reference samples use ICRS/J2000 and
+    BarycentricMeanEcliptic J2000. No proper motion applies to grid locations.
+    Coverage is checked by observer_positions before this helper is called.
+    """
+    from astropy.coordinates import TETE, GeocentricTrueEcliptic, BarycentricMeanEcliptic
+    if payload is None:
+        if frame == "equatorial":
+            source = SkyCoord(ra=longitude*u.deg,dec=latitude*u.deg,frame="icrs")
+        else:
+            source = SkyCoord(lon=longitude*u.deg,lat=latitude*u.deg,
+                             frame=BarycentricMeanEcliptic(equinox=Time("J2000"))).icrs
+        lon,lat = source.ra.rad,source.dec.rad
+    else:
+        time = Time(resolve_time(payload))
+        observer = payload["observer"]
+        earth = EarthLocation.from_geodetic(observer["longitude"]*u.deg,observer["latitude"]*u.deg,
+                                            observer.get("elevationMeters",0)*u.m,ellipsoid="WGS84")
+        source = (SkyCoord(ra=longitude*u.deg,dec=latitude*u.deg,
+                           frame=TETE(obstime=time,location=EarthLocation.from_geocentric(0,0,0,unit=u.m))) if frame == "equatorial" else
+                  SkyCoord(lon=longitude*u.deg,lat=latitude*u.deg,frame=GeocentricTrueEcliptic(equinox=time,obstime=time)))
+        # Use the same ICRS -> AltAz path as catalogue stars. Explicit geocentric
+        # TETE keeps this declared grid distinct from topocentric TETE, which
+        # SkyCoord can otherwise inherit from an AltAz source on inverse checks.
+        apparent = source.icrs.transform_to(AltAz(obstime=time,location=earth,pressure=0*u.hPa))
+        lon,lat = apparent.az.rad,apparent.alt.rad
+    return np.column_stack((np.cos(lat)*np.cos(lon),np.cos(lat)*np.sin(lon),np.sin(lat)))
